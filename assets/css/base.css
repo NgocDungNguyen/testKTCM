@@ -240,6 +240,13 @@ button:disabled { cursor: not-allowed; }
   .nav-date { padding: 7px 11px; font-size: .75rem; }
   .nav-date i { display: none; }
 }
+/* thanh tiến trình trên điện thoại: nút quay lại chỉ còn mũi tên, chữ vẫn đọc được bằng trình đọc màn hình */
+@media (max-width: 600px) {
+  .nav-back { width: 44px; padding: 0; justify-content: center; flex: none; }
+  .nav-back-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nav-back svg { width: 18px; height: 18px; }
+  .nav-tools { flex: none; }
+}
 @media (max-width: 374px) { .nav-date { display: none !important; } }
 @media (max-width: 420px) {
   .nav--flow .brand { display: none; }
@@ -249,7 +256,6 @@ button:disabled { cursor: not-allowed; }
   .brand-text b { font-size: 1.0625rem; }
   .btn--nav { padding: 10px 16px; min-height: 44px; }
   .btn--nav svg { display: none; }
-  .nav-back { padding: 0 12px; font-size: .875rem; }
   .steps b { width: 26px; height: 26px; }
   .steps [aria-current] span { display: none; }
 }
