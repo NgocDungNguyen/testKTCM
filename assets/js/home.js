@@ -11,59 +11,6 @@
   curtain.addEventListener('click', () => { curtain.style.display = 'none'; });
   setTimeout(() => { curtain.style.display = 'none'; }, 1300);
 
-  /* nhạc nền: bắt đầu ngay khi màn nhung mở xong, nút tắt/bật nhớ lựa chọn */
-  (function music() {
-    const audio = $('#bgm'), btn = $('#sound');
-    if (!audio || !btn) return;
-    const VOL = 0.4;
-    const prefs = { get muted() { try { return localStorage.getItem('ktcm:muted') === '1'; } catch (e) { return false; } },
-                    set muted(v) { try { localStorage.setItem('ktcm:muted', v ? '1' : '0'); } catch (e) {} } };
-    let fadeTimer = null, waiting = false;
-    function ui(playing) {
-      btn.classList.toggle('is-playing', playing);
-      btn.classList.toggle('is-muted', prefs.muted);
-      btn.setAttribute('aria-pressed', String(playing));
-      btn.setAttribute('aria-label', playing ? 'Tắt nhạc nền' : 'Bật nhạc nền');
-    }
-    function fade(to, done) {
-      clearInterval(fadeTimer);
-      fadeTimer = setInterval(() => {
-        const v = audio.volume + (to > audio.volume ? 0.02 : -0.04);
-        if ((to > audio.volume && v >= to) || (to <= audio.volume && v <= to)) { audio.volume = Math.max(0, Math.min(1, to)); clearInterval(fadeTimer); if (done) done(); }
-        else audio.volume = Math.max(0, Math.min(1, v));
-      }, 50);
-    }
-    function play() {
-      const saved = parseFloat(store.get('bgm-t', 0)) || 0;
-      if (saved && !audio.currentTime) { try { audio.currentTime = saved; } catch (e) {} }
-      audio.volume = 0;
-      return audio.play().then(() => { waiting = false; ui(true); fade(VOL); }).catch(() => {
-        // trình duyệt chặn tự phát có tiếng: chờ lần chạm/nhấn phím đầu tiên
-        waiting = true; ui(false);
-      });
-    }
-    function stop() { fade(0, () => audio.pause()); ui(false); }
-    btn.addEventListener('click', () => {
-      if (!audio.paused && !waiting) { prefs.muted = true; stop(); }
-      else { prefs.muted = false; play(); }
-    });
-    const unlock = e => {
-      if (!waiting || prefs.muted || (e.target.closest && e.target.closest('#sound'))) return;
-      play();
-    };
-    ['pointerdown', 'keydown', 'touchstart'].forEach(t => addEventListener(t, unlock, { passive: true }));
-    // tạm dừng khi rời tab, phát tiếp khi quay lại
-    let wasPlaying = false;
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) { wasPlaying = !audio.paused; audio.pause(); }
-      else if (wasPlaying && !prefs.muted) audio.play().catch(() => {});
-    });
-    addEventListener('pagehide', () => store.set('bgm-t', audio.currentTime));
-    ui(false);
-    if (prefs.muted) return;
-    const opened = document.documentElement.classList.contains('no-curtain') ? 0 : 1250;
-    setTimeout(play, opened);
-  })();
 
   /* đếm ngược */
   const target = new Date(window.KTCM_CONFIG.SHOW_AT).getTime();

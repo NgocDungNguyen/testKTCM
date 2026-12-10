@@ -315,6 +315,65 @@
     });
   }
 
+  /* nhạc nền chạy xuyên các trang: nhớ vị trí bài và lựa chọn tắt/bật */
+  function music() {
+    const audio = document.getElementById('bgm'), btn = document.getElementById('sound');
+    if (!audio || !btn) return;
+    const VOL = 0.4, SRC = audio.getAttribute('src');
+    const muted = {
+      get() { try { return localStorage.getItem('ktcm:muted') === '1'; } catch (e) { return false; } },
+      set(v) { try { localStorage.setItem('ktcm:muted', v ? '1' : '0'); } catch (e) {} }
+    };
+    const saveTime = () => { if (!audio.paused || audio.currentTime) store.set('bgm-t', audio.currentTime); };
+    let fadeTimer = null, waiting = false;
+    function ui(playing) {
+      btn.classList.toggle('is-playing', playing);
+      btn.classList.toggle('is-muted', muted.get());
+      btn.setAttribute('aria-pressed', String(playing));
+      btn.setAttribute('aria-label', playing ? 'Tắt nhạc nền' : 'Bật nhạc nền');
+    }
+    function fade(to, ms, done) {
+      clearInterval(fadeTimer);
+      const from = audio.volume, steps = Math.max(1, Math.round(ms / 40));
+      let i = 0;
+      fadeTimer = setInterval(() => {
+        i++;
+        audio.volume = Math.max(0, Math.min(1, from + (to - from) * (i / steps)));
+        if (i >= steps) { clearInterval(fadeTimer); if (done) done(); }
+      }, 40);
+    }
+    function play(fadeMs) {
+      const t = parseFloat(store.get('bgm-t', 0)) || 0;
+      if (t > 1 && !audio.currentTime) audio.src = `${SRC}#t=${t.toFixed(1)}`;
+      audio.volume = 0;
+      return audio.play().then(() => { waiting = false; ui(true); fade(VOL, fadeMs); })
+        .catch(() => { waiting = true; ui(false); });   // trình duyệt chặn tự phát: chờ lần chạm đầu tiên
+    }
+    btn.addEventListener('click', () => {
+      if (!audio.paused && !waiting) { muted.set(true); ui(false); fade(0, 400, () => { audio.pause(); saveTime(); }); }
+      else { muted.set(false); play(800); }
+    });
+    const unlock = e => {
+      if (!waiting || muted.get() || (e.target.closest && e.target.closest('#sound'))) return;
+      play(1200);
+    };
+    ['pointerdown', 'keydown', 'touchstart'].forEach(t => addEventListener(t, unlock, { passive: true }));
+    let last = 0;
+    audio.addEventListener('timeupdate', () => { if (audio.currentTime - last > 2 || audio.currentTime < last) { last = audio.currentTime; saveTime(); } });
+    let wasPlaying = false;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { wasPlaying = !audio.paused; saveTime(); audio.pause(); }
+      else if (wasPlaying && !muted.get()) audio.play().catch(() => {});
+    });
+    addEventListener('pagehide', saveTime);
+    ui(false);
+    if (muted.get()) return;
+    // trang chủ: đợi màn nhung mở xong; các trang khác: phát tiếp ngay
+    const curtain = document.querySelector('.curtain') && !root.classList.contains('no-curtain');
+    const resumed = (parseFloat(store.get('bgm-t', 0)) || 0) > 1;
+    setTimeout(() => play(resumed ? 700 : 2000), curtain ? 1250 : 0);
+  }
+
   window.KTCMUI = { store, fetchBooked, burst, constellation, reduce, fine, STAR_PATH };
 
   root.classList.add('js');
@@ -324,4 +383,5 @@
   magnetic();
   nav();
   cursor();
+  music();
 })();

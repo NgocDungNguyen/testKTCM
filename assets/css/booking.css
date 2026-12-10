@@ -29,6 +29,7 @@ button.chip[aria-pressed="true"] i { background: var(--navy); }
 #map-notice { margin-bottom: 12px; }
 
 .viewport { position: relative; overflow: auto; background: var(--deep); border-radius: 28px; touch-action: pan-x pan-y; overscroll-behavior-x: contain; scrollbar-color: var(--lift2) transparent; }
+.map-hint { position: absolute; left: 50%; bottom: 14px; z-index: 2; translate: -50% 0; width: max-content; max-width: calc(100% - 24px); margin: 0; padding: 8px 16px; border-radius: 99px; background: rgb(7 16 47 / .88); color: var(--ivory); font-size: .8125rem; line-height: 1.35; text-align: center; pointer-events: none; animation: up .6s .4s var(--ease) both; }
 #map { display: block; width: 100%; height: auto; max-width: none; margin: 0 auto; user-select: none; }
 
 .stage-shape { fill: var(--blue); animation: stage-in 1s var(--ease) both; }

@@ -146,8 +146,14 @@
   /* ---------- chuột, chạm, bàn phím ---------- */
   let dragged = false;
   map.addEventListener('click', e => {
+    if (dragged) return;
+    if (zoomedOut()) {
+      const r = viewport.getBoundingClientRect();
+      setZoom(comfortZoom(), e.clientX - r.left, e.clientY - r.top);
+      return;
+    }
     const g = e.target.closest('.seat');
-    if (g && !dragged) { setCurrent(g.dataset.id, false); toggle(g.dataset.id); }
+    if (g) { setCurrent(g.dataset.id, false); toggle(g.dataset.id); }
   });
 
   function showTip(g) {
@@ -206,11 +212,20 @@
     const left = (viewport.scrollLeft + ax) * (zoom / before) - ax;
     const top = (viewport.scrollTop + ay) * (zoom / before) - ay;
     map.style.width = `${zoom * 100}%`;
+    syncHint();
     viewport.scrollLeft = left;
     viewport.scrollTop = top;
     hideTip();
   }
   const compact = () => matchMedia('(max-width: 1060px)').matches;
+  // điện thoại: đang xem toàn cảnh (ghế quá nhỏ để chạm chính xác)
+  const zoomedOut = () => compact() && zoom < comfortZoom() * 0.9;
+  const hint = document.getElementById('map-hint');
+  const syncHint = () => { if (hint) hint.hidden = !zoomedOut(); };
+  function overview(smooth) {
+    setZoom(1);
+    viewport.scrollTo({ left: 0, top: 0, behavior: smooth && !reduce.matches ? 'smooth' : 'auto' });
+  }
   const comfortZoom = () => Math.max(1, 30 * VB.w / U / baseWidth());   // mỗi ghế rộng ~30px
   // tầng 2 chia hai khối, giữa là khoảng trống, nên trên điện thoại ngắm vào khối trái
   const SPOTS = { sao: [0, 4], nguoi: [0, 13], tho: [-9.8, 28.2] };
@@ -274,10 +289,8 @@
   chips.forEach(c => c.addEventListener('click', () => {
     const on = c.getAttribute('aria-pressed') !== 'true';
     filter(on ? c.dataset.tier : null);
-    if (on) {
-      if (compact() && zoom < comfortZoom()) setZoom(comfortZoom());
-      centre(SPOTS[c.dataset.tier], true);
-    }
+    if (compact()) overview(true);          // thấy trọn các hàng của hạng này
+    else if (on) centre(SPOTS[c.dataset.tier], true);
   }));
 
   /* ---------- giỏ trên điện thoại, đi tiếp ---------- */
@@ -303,18 +316,14 @@
   applyBooked({ booked, error: false });
   setCurrent(SEATS.find(s => !isTaken(s)).id, false);
   fetchBooked().then(applyBooked);
-  if (compact()) {
-    // mở ra với sân khấu ở mép trên, giữa theo chiều ngang
-    setZoom(comfortZoom());
-    const scale = map.clientWidth / VB.w;
-    if (viewport.clientHeight < 320) centre(SPOTS.sao, false);   // màn ngang thấp: ưu tiên thấy ghế
-    else viewport.scrollTo({ left: (0 - VB.x) * scale - viewport.clientWidth / 2, top: Math.max(0, (-150 - VB.y) * scale) });
-  }
+  if (compact()) overview(false);          // mở trang: thấy toàn bộ khán phòng
+  syncHint();
+
 
   const wanted = new URLSearchParams(location.search).get('hang');
   if (wanted && TIERS[wanted]) {
     filter(wanted);
-    setTimeout(() => centre(SPOTS[wanted], true), 400);
+    if (!compact()) setTimeout(() => centre(SPOTS[wanted], true), 400);
   }
 
   addEventListener('resize', () => { if (!compact() && zoom !== 1) setZoom(1); });

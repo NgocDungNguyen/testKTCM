@@ -27,7 +27,13 @@
       <li aria-current="step"><b>2</b><span>Thanh toán</span></li>
       <li><b>3</b><span>Hoàn tất</span></li>
     </ol>
+    <div class="nav-tools">
+    <button type="button" class="sound" id="sound" aria-pressed="false" aria-label="Bật nhạc nền" title="Nhạc nền">
+      <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
     <a class="nav-back" href="dat-ve.html"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Đổi ghế</a>
+    </div>
   </div>
 </header>
 
@@ -114,6 +120,7 @@
   </aside>
 </main>
 
+<audio id="bgm" src="assets/audio/lofi.mp3" loop preload="none"></audio>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/seats.js"></script>
 <script src="assets/js/core.js"></script>

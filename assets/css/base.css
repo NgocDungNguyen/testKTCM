@@ -178,6 +178,7 @@ button:disabled { cursor: not-allowed; }
 @keyframes grow { from { scale: 0 1; } }
 @keyframes pulse { 50% { transform: scale(1.5); } }
 .nav-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 99px; background: rgb(235 237 227 / .08); text-decoration: none; font-weight: 500; font-size: .9375rem; white-space: nowrap; transition: background-color .3s, color .3s; }
+.nav-tools { display: flex; align-items: center; gap: 10px; flex: none; }
 .nav-back:hover { background: var(--ivory); color: var(--navy); }
 
 @keyframes blob {
@@ -233,6 +234,8 @@ button:disabled { cursor: not-allowed; }
   .nav-end { gap: 12px; }
 }
 @media (max-width: 420px) {
+  .nav--flow .brand { display: none; }
+  .nav--flow .nav-bar { padding-left: 16px; }
   .brand img { width: 42px; height: 42px; }
   .brand-text small { display: none; }
   .brand-text b { font-size: 1.0625rem; }
