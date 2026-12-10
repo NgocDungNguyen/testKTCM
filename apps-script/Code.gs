@@ -88,13 +88,13 @@ function doPost(e) {
     id: clean_(body.orderId, 20),
     name: clean_(body.name, 100),
     email: clean_(body.email, 120),
-    phone: clean_(body.phone, 20),
+    phone: clean_(body.phone, 20).replace(/\D/g, ''),
     code: clean_(body.code, 30).toLowerCase(),
     seats: Array.isArray(body.seats) ? body.seats.map(String) : []
   };
   const unique = new Set(order.seats);
   if (body.website || !/^KTCM-[A-Z0-9]{6}$/.test(order.id) || order.name.length < 2 ||
-      !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(order.email) || !/^\+?[\d\s.\-()]{9,20}$/.test(order.phone) ||
+      !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(order.email) || !/^0\d{9}$/.test(order.phone) ||
       !order.seats.length || order.seats.length > MAX_SEATS || unique.size !== order.seats.length ||
       !order.seats.every(s => Object.prototype.hasOwnProperty.call(table, s))) {
     return json_({ ok: false, error: 'bad_request' });

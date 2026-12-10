@@ -114,7 +114,7 @@ button:disabled { cursor: not-allowed; }
 
 .nav-end { display: flex; align-items: center; gap: 10px; flex: none; }
 .nav-date { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; background: rgb(235 237 227 / .08); font-size: .8125rem; font-weight: 500; white-space: nowrap; font-variant-numeric: lining-nums; }
-.nav-date i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); animation: pulse 1.8s infinite; }
+.nav-date i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
 .btn--nav { min-height: 48px; padding: 10px 22px; }
 
 .burger { display: none; position: relative; width: 48px; height: 48px; flex: none; border: 0; border-radius: 50%; background: rgb(235 237 227 / .1); }
@@ -156,8 +156,7 @@ button:disabled { cursor: not-allowed; }
 .steps .done { color: var(--ivory); }
 .steps .done b { background: var(--ivory); color: var(--navy); }
 .steps [aria-current] { color: var(--ivory); font-weight: 600; }
-.steps [aria-current] b { background: var(--gold); color: var(--navy); box-shadow: 0 0 0 0 rgb(228 176 40 / .6); animation: ring 2s infinite; }
-@keyframes ring { 70% { box-shadow: 0 0 0 10px rgb(228 176 40 / 0); } 100% { box-shadow: 0 0 0 0 rgb(228 176 40 / 0); } }
+.steps [aria-current] b { background: var(--gold); color: var(--navy); }
 @keyframes grow { from { scale: 0 1; } }
 @keyframes pulse { 50% { transform: scale(1.5); } }
 .nav-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 99px; background: rgb(235 237 227 / .08); text-decoration: none; font-weight: 500; font-size: .9375rem; white-space: nowrap; transition: background-color .3s, color .3s; }

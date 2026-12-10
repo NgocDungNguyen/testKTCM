@@ -131,7 +131,7 @@ button.chip[aria-pressed="true"] i { background: var(--navy); }
   .booking-head h1 { font-size: 1.5rem; }
   .booking-head p { display: none; }
   .toolbar { flex-direction: row; flex-wrap: nowrap; gap: 8px; margin-bottom: 8px; overflow-x: auto; scrollbar-width: none; }
-  .legend { display: flex; flex-wrap: nowrap; gap: 6px; }
+  .legend { display: flex; flex: none; flex-wrap: nowrap; gap: 6px; }
   .chip { flex: none; flex-direction: row; min-height: 40px; padding: 4px 12px; font-size: .8125rem; }
   .chip small { font-size: .75rem; }
   .zoom { flex: none; }

@@ -47,6 +47,15 @@
         ],
         "createdAt": "2026-12-10T05:14:06.176Z",
         "reason": "Claude: italic thank-you heading deliberately echoes the show's script title art"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-10T05:31:42.928Z",
+        "reason": "Claude: flagged text is short decorative words set around rotating circular SVG badges (aria-hidden), where wide tracking spaces letters round the ring; not body text"
       }
     ]
   }

@@ -110,12 +110,17 @@
     }
   });
   form.elements.code.addEventListener('change', () => applyCode(true));
+  // số điện thoại: chỉ giữ chữ số, tối đa 10 (đổi +84 thành 0 khi dán)
+  const phone = form.elements.phone;
+  const digits = v => { let d = v.replace(/\D/g, ''); if (d.startsWith('84') && d.length > 10) d = '0' + d.slice(2); return d.slice(0, 10); };
+  phone.value = digits(phone.value);
+  phone.addEventListener('input', () => { const d = digits(phone.value); if (d !== phone.value) phone.value = d; });
 
   /* ---------- kiểm tra thông tin ---------- */
   const rules = {
     name: v => v.length >= 2 ? '' : 'Nhập họ và tên của bạn.',
     email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Nhập email đúng dạng, ví dụ ten@gmail.com.',
-    phone: v => /^\+?\d{9,12}$/.test(v.replace(/[\s.\-()]/g, '')) ? '' : 'Nhập số điện thoại gồm 9 đến 12 chữ số.'
+    phone: v => /^0\d{9}$/.test(v) ? '' : 'Nhập số điện thoại 10 chữ số, bắt đầu bằng 0.'
   };
   function check(name) {
     const input = form.elements[name];

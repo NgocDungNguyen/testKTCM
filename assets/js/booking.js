@@ -303,7 +303,13 @@
   applyBooked({ booked, error: false });
   setCurrent(SEATS.find(s => !isTaken(s)).id, false);
   fetchBooked().then(applyBooked);
-  if (compact()) { setZoom(comfortZoom()); centre(SPOTS.sao, false); }
+  if (compact()) {
+    // mở ra với sân khấu ở mép trên, giữa theo chiều ngang
+    setZoom(comfortZoom());
+    const scale = map.clientWidth / VB.w;
+    if (viewport.clientHeight < 320) centre(SPOTS.sao, false);   // màn ngang thấp: ưu tiên thấy ghế
+    else viewport.scrollTo({ left: (0 - VB.x) * scale - viewport.clientWidth / 2, top: Math.max(0, (-150 - VB.y) * scale) });
+  }
 
   const wanted = new URLSearchParams(location.search).get('hang');
   if (wanted && TIERS[wanted]) {
