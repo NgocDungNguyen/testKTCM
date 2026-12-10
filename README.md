@@ -39,23 +39,6 @@ Prices live in `assets/js/seats.js`, `apps-script/Code.gs`, and the text of `ind
 - The confirm button does not prove money arrived. Always check the bank statement.
 - The endpoint is public, so someone could submit fake orders. Cancel them with **Huỷ**.
 
-## Photo credits
+## Photos and music
 
-The homepage uses these photos, cropped to fit their frames. The credit line was taken off the page at the organiser's request.
-
-| Photo | Author | Licence | Source |
-| --- | --- | --- | --- |
-| Admiring the Galaxy | ESO/A. Fitzsimmons | CC BY 4.0 | https://commons.wikimedia.org/w/index.php?curid=26190225 |
-| Under the Spell of the Magellanic Clouds | ESO/C. Malin | CC BY 4.0 | https://commons.wikimedia.org/w/index.php?curid=25599077 |
-| Sigur Rós | the_girl | CC BY 2.0 | https://www.flickr.com/photos/57977817@N00/44909360 |
-| UDI Tango | Cecilia Heinen | CC BY 2.0 | https://www.flickr.com/photos/10464821@N05/6381669967 |
-| Flamenco | Flavio~ | CC BY 2.0 | https://www.flickr.com/photos/37873897@N06/6307824825 |
-| Four Dancers by Edgar Degas | Cliff | CC BY 2.0 | https://commons.wikimedia.org/w/index.php?curid=40940275 |
-| Film projector | rawpixel | CC0 | https://www.rawpixel.com/image/5905433/photo-image-background-public-domain-vintage |
-
-**Before launch:** the six CC BY photos may only be used if the website itself credits them. Credits in this README are not enough, because visitors never see it. Choose one:
-
-1. Put a small credit line or a "Nguồn ảnh" link back in the site footer, or
-2. Replace those six photos with the production's own photos (rehearsals, cast, the venue).
-
-The rawpixel photo is CC0 and needs no credit.
+The homepage photos and the background track (`assets/audio/beat.mp3`) were supplied by the organiser. Before launch, confirm the production may use each photo; some look like they come from other photographers, and the sheet-music photo carries the watermark `_wistful.violin`.

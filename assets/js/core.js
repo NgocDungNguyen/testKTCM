@@ -324,7 +324,7 @@
       get() { try { return localStorage.getItem('ktcm:muted') === '1'; } catch (e) { return false; } },
       set(v) { try { localStorage.setItem('ktcm:muted', v ? '1' : '0'); } catch (e) {} }
     };
-    const saveTime = () => { if (!audio.paused || audio.currentTime) store.set('bgm-t', audio.currentTime); };
+    const saveTime = () => { if (!audio.paused || audio.currentTime) store.set('beat-t', audio.currentTime); };
     let fadeTimer = null, waiting = false;
     function ui(playing) {
       btn.classList.toggle('is-playing', playing);
@@ -343,7 +343,7 @@
       }, 40);
     }
     function play(fadeMs) {
-      const t = parseFloat(store.get('bgm-t', 0)) || 0;
+      const t = parseFloat(store.get('beat-t', 0)) || 0;
       if (t > 1 && !audio.currentTime) audio.src = `${SRC}#t=${t.toFixed(1)}`;
       audio.volume = 0;
       return audio.play().then(() => { waiting = false; ui(true); fade(VOL, fadeMs); })
@@ -370,7 +370,7 @@
     if (muted.get()) return;
     // trang chủ: đợi màn nhung mở xong; các trang khác: phát tiếp ngay
     const curtain = document.querySelector('.curtain') && !root.classList.contains('no-curtain');
-    const resumed = (parseFloat(store.get('bgm-t', 0)) || 0) > 1;
+    const resumed = (parseFloat(store.get('beat-t', 0)) || 0) > 1;
     setTimeout(() => play(resumed ? 700 : 2000), curtain ? 1250 : 0);
   }
 
