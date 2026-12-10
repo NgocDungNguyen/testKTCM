@@ -114,11 +114,9 @@ button:disabled { cursor: not-allowed; }
 
 .nav-end { display: flex; align-items: center; gap: 10px; flex: none; }
 .nav-date { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; background: rgb(235 237 227 / .08); font-size: .8125rem; font-weight: 500; white-space: nowrap; font-variant-numeric: lining-nums; }
-.nav-date i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); animation: pulse-dot 2.4s ease-in-out infinite; }
+.nav-date i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
 .nav-date b { font-weight: 600; color: var(--gold); }
 .nav-date b:not([hidden]) + .nav-date-when::before { content: '· '; }
-@keyframes pulse-dot { 50% { opacity: .35; } }
-@media (prefers-reduced-motion: reduce) { .nav-date i { animation: none; } }
 .btn--nav { min-height: 48px; padding: 10px 22px; }
 
 /* nút nhạc nền */
