@@ -1,6 +1,7 @@
 .booking-main { padding: calc(var(--nav-h) + 40px) var(--pad) 48px; }
 .booking-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; margin-bottom: 24px; animation: up .8s var(--ease) both; }
 .booking-head h1 { font-size: clamp(2rem, 1.6rem + 1vw, 2.5rem); }
+.booking-head p span + span::before { content: " · "; }
 @keyframes up { from { opacity: 0; translate: 0 20px; } }
 
 .booking-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
@@ -19,9 +20,12 @@ button.chip:hover { translate: 0 -3px; }
 button.chip[aria-pressed="true"] { background: var(--c); color: var(--navy); }
 button.chip[aria-pressed="true"] i { background: var(--navy); }
 .chip--off { --c: #4A5278; background: transparent; }
-.zoom button { min-width: 44px; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 99px; background: var(--lift); font-weight: 500; font-size: .9375rem; transition: background-color .25s, scale .2s; }
+.zoom button { white-space: nowrap; min-width: 44px; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 99px; background: var(--lift); font-weight: 500; font-size: .9375rem; transition: background-color .25s, scale .2s; }
 .zoom button:hover { background: var(--lift2); }
 .zoom button:active { scale: .94; }
+.zoom-step { display: flex; align-items: center; border-radius: 99px; background: var(--lift); }
+.zoom-step button { background: transparent; min-width: 48px; }
+.zoom-step button:hover { background: var(--lift2); }
 #map-notice { margin-bottom: 12px; }
 
 .viewport { position: relative; overflow: auto; background: var(--deep); border-radius: 28px; touch-action: pan-x pan-y; overscroll-behavior-x: contain; scrollbar-color: var(--lift2) transparent; }
@@ -113,17 +117,31 @@ button.chip[aria-pressed="true"] i { background: var(--navy); }
   .total strong { font-size: 1.5rem; }
 }
 @media (max-width: 600px) {
-  .booking-main { padding: calc(var(--nav-h) + 22px) 16px 150px; }
-  .booking-head { gap: 2px; margin-bottom: 10px; }
-  .booking-head h1 { font-size: 1.625rem; }
-  .booking-head p { font-size: var(--small); line-height: 1.4; }
-  .toolbar { gap: 6px; margin-bottom: 8px; flex-direction: column; flex-wrap: nowrap; }
-  .legend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-  .chip { flex-direction: column; justify-content: center; gap: 4px; min-height: 68px; padding: 6px 2px; border-radius: 16px; text-align: center; font-size: .8125rem; }
-  .chip small { font-size: .8125rem; }
+  .booking-main { padding: calc(var(--nav-h) + 40px) 20px 150px; }
+  .booking-head { display: grid; gap: 8px; margin-bottom: 24px; }
+  .booking-head h1 { font-size: 2rem; line-height: 1.15; }
+  .booking-head p { display: grid; gap: 2px; font-size: .9375rem; line-height: 1.45; color: var(--soft); }
+  .booking-head p span:first-child { color: var(--ivory); font-weight: 500; }
+  .booking-head p span + span::before { content: none; }
+  .toolbar { flex-direction: column; flex-wrap: nowrap; gap: 12px; margin-bottom: 16px; }
+  .legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .chip { min-height: 58px; padding: 8px 14px; gap: 12px; border-radius: 18px; font-size: .9375rem; }
+  .chip small { font-size: .8125rem; margin-top: 2px; }
+  .chip i { width: 18px; height: 18px; }
+  .chip--off { background: var(--deep); }
+  .zoom { display: flex; flex-wrap: nowrap; gap: 8px; }
+  .zoom > button { flex: 1 1 0; padding-inline: 10px; font-size: .9375rem; }
+  .zoom-step { flex: none; }
+  .zoom-step button { min-width: 42px; padding-inline: 8px; }
+  #map-notice { margin-bottom: 16px; }
+}
+@media (max-width: 370px) {
+  .chip { gap: 10px; padding: 8px 10px; font-size: .875rem; }
+  .chip small { font-size: .75rem; }
   .chip i { width: 16px; height: 16px; }
-  .zoom { gap: 5px; }
-  .zoom button { flex: 1 0 auto; min-width: 40px; padding-inline: 6px; font-size: var(--small); }
+  .zoom { flex-wrap: wrap; }
+  .zoom-step { flex: 1 1 100%; justify-content: space-between; }
+  .zoom-step button { flex: 1; }
 }
 @media (max-width: 1060px) and (max-height: 540px) {
   .booking-main { padding: calc(var(--nav-h) + 18px) var(--pad) 88px; }

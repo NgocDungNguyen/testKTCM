@@ -135,7 +135,7 @@ main > .question { height: 260svh; padding-top: 0; margin-top: var(--gap); backg
 .q-line { fill: none; stroke: var(--gold); stroke-width: 1.6; opacity: .5; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--p, 0)); }
 .q-stars path { fill: var(--gold); opacity: .15; transition: opacity .5s, scale .6s var(--ease); transform-box: fill-box; transform-origin: center; scale: .6; }
 .q-stars path.on { opacity: 1; scale: 1.3; }
-.question h2 { position: relative; color: var(--gold); }
+.question h2 { position: relative; color: var(--gold); line-height: 1.3; letter-spacing: .01em; }
 .q-text { position: relative; max-width: 50ch; margin-top: 40px; font: italic 500 var(--lead)/1.9 var(--display); }
 .js .q-text span { opacity: .14; transition: opacity .35s; }
 .js .q-text span.on { opacity: 1; }

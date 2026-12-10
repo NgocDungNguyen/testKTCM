@@ -102,7 +102,7 @@ input[aria-invalid="true"] { border-color: #FF8F8F; }
 @media (max-width: 900px) {
   .pay, .done-main { grid-template-columns: minmax(0, 1fr); }
   .summary { position: static; order: -1; }
-  .pay h1, .pay #demo { order: -2; }
+  .pay h1 { order: -2; }
   .ticket-top img { width: 180px; }
 }
 @media (max-width: 480px) {

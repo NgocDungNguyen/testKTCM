@@ -34,7 +34,7 @@
 <main class="booking-main">
   <div class="booking-head">
     <h1>Chọn ghế của bạn</h1>
-    <p>20:00, 9 tháng 1, 2027 · Nhà Hát Tuổi Trẻ, 11 Ngô Thì Nhậm, Hà Nội</p>
+    <p><span>20:00, 9 tháng 1, 2027</span><span>Nhà Hát Tuổi Trẻ, 11 Ngô Thì Nhậm, Hà Nội</span></p>
   </div>
 
   <div class="booking-grid">
@@ -49,9 +49,11 @@
         <div class="zoom" role="group" aria-label="Phóng to và di chuyển">
           <button type="button" data-jump="front">Sân khấu</button>
           <button type="button" data-jump="floor2">Tầng 2</button>
-          <button type="button" data-zoom="out" aria-label="Thu nhỏ">−</button>
-          <button type="button" data-zoom="fit" aria-label="Vừa khung">Vừa</button>
-          <button type="button" data-zoom="in" aria-label="Phóng to">+</button>
+          <span class="zoom-step">
+            <button type="button" data-zoom="out" aria-label="Thu nhỏ">−</button>
+            <button type="button" data-zoom="fit" aria-label="Vừa khung">Vừa</button>
+            <button type="button" data-zoom="in" aria-label="Phóng to">+</button>
+          </span>
         </div>
       </div>
       <p class="notice" id="map-notice" role="status" hidden></p>

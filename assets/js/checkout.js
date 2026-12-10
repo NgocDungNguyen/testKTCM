@@ -13,7 +13,6 @@
   fields.forEach(f => { if (saved[f]) form.elements[f].value = saved[f]; });
   let applied = store.get('code', '');
 
-  $('#demo').hidden = !!CFG.ENDPOINT;
   $('#b-name').textContent = CFG.BANK.name;
   $('#b-holder').textContent = CFG.BANK.holder;
   $('#b-account').textContent = CFG.BANK.account;
