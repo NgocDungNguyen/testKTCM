@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cảm ơn bạn · Khi Ta Còn Mơ</title>
+<meta name="theme-color" content="#0B1849">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/logo-cna-s.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/checkout.css">
+</head>
+<body class="thanks">
+<header class="nav nav--flow" data-nav>
+  <div class="nav-bar">
+    <a class="brand" href="index.html" aria-label="Khi Ta Còn Mơ, về trang chủ">
+      <img src="assets/img/logo-cna-s.webp" alt="" width="200" height="204">
+      <span class="brand-text"><b>Khi Ta Còn Mơ</b><small>CNA Musical Hub</small></span>
+    </a>
+    <ol class="steps" aria-label="Tiến trình đặt vé, bước 3 trên 3">
+      <li class="done"><b>✓</b><span>Chọn ghế</span></li>
+      <li class="done"><b>✓</b><span>Thanh toán</span></li>
+      <li aria-current="step"><b>3</b><span>Hoàn tất</span></li>
+    </ol>
+    <a class="nav-back" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Trang chủ</a>
+  </div>
+</header>
+
+<main class="done-main">
+  <div class="done-text">
+    <h1>Cảm ơn bạn</h1>
+    <p class="done-lead" id="lead">Hãy kiểm tra email để nhận xác nhận đặt vé.</p>
+    <p id="sub">Ban tổ chức sẽ đối chiếu chuyển khoản của bạn. Nếu chưa thấy thư, hãy xem cả hộp thư rác.</p>
+    <p class="notice" id="demo" hidden>Bản xem thử: đơn này chưa được lưu và không có email nào được gửi. Hãy làm theo README.md để nối hệ thống nhận đơn.</p>
+    <p id="contact" hidden></p>
+    <a class="btn" href="index.html" data-magnetic>Về trang chủ</a>
+  </div>
+
+  <article class="ticket ticket--final" id="ticket" aria-label="Thông tin đơn vé" hidden>
+    <div class="ticket-top">
+      <img src="assets/img/title.webp" alt="Khi Ta Còn Mơ" width="1300" height="1001">
+      <p><strong>20:00, 9 tháng 1, 2027</strong>Nhà Hát Tuổi Trẻ, 11 Ngô Thì Nhậm, Hà Nội</p>
+    </div>
+    <div class="ticket-bottom">
+      <svg class="cons" id="cons" aria-hidden="true" data-ui></svg>
+      <dl class="sums">
+        <div><dt>Mã đơn</dt><dd id="o-id"></dd></div>
+        <div><dt>Người đặt</dt><dd id="o-name"></dd></div>
+        <div><dt>Ghế</dt><dd id="o-seats"></dd></div>
+        <div class="grand"><dt>Đã chuyển</dt><dd id="o-total"></dd></div>
+      </dl>
+      <p class="ticket-note">Đây là phiếu ghi nhận đơn, chưa phải vé vào cửa.</p>
+    </div>
+  </article>
+</main>
+
+<canvas class="fireworks" aria-hidden="true"></canvas>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/seats.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/thanks.js"></script>
+</body>
+</html>

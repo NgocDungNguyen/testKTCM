@@ -1,0 +1,7 @@
+.impeccable/hook.cache.json
+.work/
+.taste-skill/
+.playwright-mcp/
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chọn ghế · Khi Ta Còn Mơ</title>
+<meta name="description" content="Sơ đồ ghế tương tác vở nhạc kịch Khi Ta Còn Mơ tại Nhà Hát Tuổi Trẻ, 20:00 ngày 9 tháng 1 năm 2027.">
+<meta name="theme-color" content="#0B1849">
+<link rel="icon" href="assets/img/logo-cna-s.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/booking.css">
+</head>
+<body class="booking">
+<a class="skip" href="#map">Đến sơ đồ ghế</a>
+
+<header class="nav nav--flow" data-nav>
+  <div class="nav-bar">
+    <a class="brand" href="index.html" aria-label="Khi Ta Còn Mơ, về trang chủ">
+      <img src="assets/img/logo-cna-s.webp" alt="" width="200" height="204">
+      <span class="brand-text"><b>Khi Ta Còn Mơ</b><small>CNA Musical Hub</small></span>
+    </a>
+    <ol class="steps" aria-label="Tiến trình đặt vé, bước 1 trên 3">
+      <li aria-current="step"><b>1</b><span>Chọn ghế</span></li>
+      <li><b>2</b><span>Thanh toán</span></li>
+      <li><b>3</b><span>Hoàn tất</span></li>
+    </ol>
+    <a class="nav-back" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Trang chủ</a>
+  </div>
+</header>
+
+<main class="booking-main">
+  <div class="booking-head">
+    <h1>Chọn ghế của bạn</h1>
+    <p>20:00, 9 tháng 1, 2027 · Nhà Hát Tuổi Trẻ, 11 Ngô Thì Nhậm, Hà Nội</p>
+  </div>
+
+  <div class="booking-grid">
+    <section class="map-col" aria-label="Sơ đồ ghế">
+      <div class="toolbar">
+        <div class="legend" role="group" aria-label="Làm nổi bật theo hạng vé">
+          <button type="button" class="chip" data-tier="sao" aria-pressed="false"><i></i><span>Ngàn Vì Sao<small>400.000đ</small></span></button>
+          <button type="button" class="chip" data-tier="nguoi" aria-pressed="false"><i></i><span>Người và Ta<small>300.000đ</small></span></button>
+          <button type="button" class="chip" data-tier="tho" aria-pressed="false"><i></i><span>Một Đêm Thơ<small>200.000đ</small></span></button>
+          <span class="chip chip--off"><i></i><span>Đã đặt</span></span>
+        </div>
+        <div class="zoom" role="group" aria-label="Phóng to và di chuyển">
+          <button type="button" data-jump="front">Sân khấu</button>
+          <button type="button" data-jump="floor2">Tầng 2</button>
+          <button type="button" data-zoom="out" aria-label="Thu nhỏ">−</button>
+          <button type="button" data-zoom="fit" aria-label="Vừa khung">Vừa</button>
+          <button type="button" data-zoom="in" aria-label="Phóng to">+</button>
+        </div>
+      </div>
+      <p class="notice" id="map-notice" role="status" hidden></p>
+      <div class="viewport" id="viewport" data-ui>
+        <svg id="map" role="group" aria-label="Khán phòng. Dùng các phím mũi tên để di chuyển giữa các ghế, Enter để chọn."></svg>
+      </div>
+      <noscript><p class="notice">Cần bật JavaScript để chọn ghế.</p></noscript>
+    </section>
+
+    <aside class="cart" aria-label="Ghế đã chọn">
+      <div class="cart-head">
+        <h2>Chòm sao của bạn</h2>
+        <button type="button" class="cart-toggle" aria-expanded="false" aria-controls="cart-body">Xem ghế</button>
+      </div>
+      <div class="cart-body" id="cart-body">
+        <svg class="cons" id="cons" aria-hidden="true" data-ui></svg>
+        <p class="cart-empty">Chạm vào một ghế để thắp ngôi sao đầu tiên.</p>
+        <ul class="picked"></ul>
+      </div>
+      <div class="cart-foot">
+        <p class="total"><span id="count">0 ghế</span><strong id="total">0đ</strong></p>
+        <button type="button" class="btn btn--wide" id="next" disabled>Tiếp tục thanh toán</button>
+      </div>
+    </aside>
+  </div>
+  <p class="sr" aria-live="polite" id="announce"></p>
+</main>
+
+<div class="tip" id="tip" aria-hidden="true"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/seats.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/booking.js"></script>
+</body>
+</html>

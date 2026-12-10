@@ -1,0 +1,53 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-10T05:13:30.844Z",
+        "reason": "Claude: ghost button is #EBEDE3 on #152567, about 11:1; browser inspector reports no contrast failure"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "thanh-toan.html"
+        ],
+        "createdAt": "2026-12-10T05:13:31.325Z",
+        "reason": "Claude: Apply button is #EBEDE3 on #1F327F, about 9:1"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-10T05:14:05.875Z",
+        "reason": "Claude: sections get side padding from main > section, which the static scan misses; browser screenshots show wide margins"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-10T05:14:06.025Z",
+        "reason": "Claude: user asked for effects and all kinds of motion; band is decorative, aria-hidden, stops under reduced motion"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "cam-on.html"
+        ],
+        "createdAt": "2026-12-10T05:14:06.176Z",
+        "reason": "Claude: italic thank-you heading deliberately echoes the show's script title art"
+      }
+    ]
+  }
+}

@@ -1,0 +1,144 @@
+.booking-main { padding: calc(var(--nav-h) + 40px) var(--pad) 48px; }
+.booking-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; margin-bottom: 24px; animation: up .8s var(--ease) both; }
+.booking-head h1 { font-size: clamp(2rem, 1.6rem + 1vw, 2.5rem); }
+@keyframes up { from { opacity: 0; translate: 0 20px; } }
+
+.booking-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+
+.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.legend, .zoom { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  --c: var(--gold); display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 18px 6px 14px; border: 0; border-radius: 99px;
+  background: var(--lift); text-align: left; line-height: 1.3; font-size: .9375rem; font-weight: 500; transition: background-color .3s, color .3s, translate .4s var(--ease);
+}
+.chip small { display: block; font-weight: 400; font-size: var(--small); opacity: .85; }
+.chip i { width: 20px; height: 20px; border-radius: 7px 7px 4px 4px; background: var(--c); flex: none; }
+.chip[data-tier="nguoi"] { --c: var(--blue); }
+.chip[data-tier="tho"] { --c: var(--pink); }
+button.chip:hover { translate: 0 -3px; }
+button.chip[aria-pressed="true"] { background: var(--c); color: var(--navy); }
+button.chip[aria-pressed="true"] i { background: var(--navy); }
+.chip--off { --c: #4A5278; background: transparent; }
+.zoom button { min-width: 44px; min-height: 44px; padding: 8px 16px; border: 0; border-radius: 99px; background: var(--lift); font-weight: 500; font-size: .9375rem; transition: background-color .25s, scale .2s; }
+.zoom button:hover { background: var(--lift2); }
+.zoom button:active { scale: .94; }
+#map-notice { margin-bottom: 12px; }
+
+.viewport { position: relative; overflow: auto; background: var(--deep); border-radius: 28px; touch-action: pan-x pan-y; overscroll-behavior-x: contain; scrollbar-color: var(--lift2) transparent; }
+#map { display: block; width: 100%; height: auto; max-width: none; margin: 0 auto; user-select: none; }
+
+.stage-shape { fill: var(--blue); animation: stage-in 1s var(--ease) both; }
+.stage-text { fill: var(--navy); font: italic 500 38px var(--display); }
+.beam { fill: var(--ivory); opacity: .035; transform-box: fill-box; transform-origin: 50% 0; animation: beam 10s ease-in-out infinite alternate; pointer-events: none; }
+.beam:nth-of-type(2) { animation-duration: 14s; animation-direction: alternate-reverse; fill: var(--gold); }
+@keyframes beam { from { rotate: -11deg; } to { rotate: 11deg; } }
+@keyframes stage-in { from { opacity: 0; translate: 0 -40px; } }
+.row-label { fill: var(--ivory); font: 600 17px var(--text); }
+.floor-text { fill: var(--gold); font: italic 500 32px var(--display); }
+.floor-dash { stroke: var(--gold); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 16; opacity: .7; animation: march 3s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -36; } }
+
+.row { animation: row-in .7s var(--ease) both; animation-delay: calc(var(--r) * 38ms + 150ms); }
+@keyframes row-in { from { opacity: 0; translate: 0 -22px; } }
+
+.seat { --c: var(--gold); cursor: pointer; outline: none; }
+.seat[data-tier="nguoi"] { --c: var(--blue); }
+.seat[data-tier="tho"] { --c: var(--pink); }
+.seat .hit { fill: transparent; }
+.seat .chair { transform-box: fill-box; transform-origin: center; transition: scale .3s var(--ease), opacity .35s; }
+.seat .body { fill: var(--c); transition: fill .25s; }
+.seat text { fill: var(--navy); font: 600 12px var(--text); text-anchor: middle; pointer-events: none; }
+.seat .halo { fill: var(--c); opacity: 0; transform-box: fill-box; transform-origin: center; pointer-events: none; }
+.seat .sel-star { fill: var(--gold); opacity: 0; transform-box: fill-box; transform-origin: center; scale: 0; transition: scale .45s var(--ease), opacity .3s; pointer-events: none; }
+.seat:hover .chair { scale: 1.28; }
+.seat:focus-visible .hit { stroke: var(--ivory); stroke-width: 3; rx: 8px; }
+
+.seat[aria-pressed="true"] .body { fill: var(--ivory); }
+.seat[aria-pressed="true"] .chair { scale: 1.14; }
+.seat[aria-pressed="true"] .sel-star { opacity: 1; scale: 1; }
+.seat[aria-pressed="true"] .halo { animation: halo 1.8s ease-out infinite; }
+@keyframes halo { from { opacity: .55; scale: .8; } to { opacity: 0; scale: 1.7; } }
+
+.seat[aria-disabled="true"] { cursor: not-allowed; }
+.seat[aria-disabled="true"] .body { fill: #353C60; }
+.seat[aria-disabled="true"] text { fill: #7C84AA; }
+.seat[aria-disabled="true"]:hover .chair { scale: 1; }
+#map.filtering .seat:not(.match):not([aria-pressed="true"]) .chair { opacity: .18; }
+.seat.shake .chair { animation: shake .4s; }
+@keyframes shake { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
+
+.tip { position: fixed; z-index: 50; pointer-events: none; padding: 10px 16px; border-radius: 14px; background: var(--ivory); color: var(--navy); font-size: var(--small); line-height: 1.45; opacity: 0; translate: -50% calc(-100% - 8px); transition: opacity .18s, translate .25s var(--ease); white-space: nowrap; }
+.tip.on { opacity: 1; translate: -50% calc(-100% - 14px); }
+.tip strong { display: block; font-size: 1rem; }
+
+.cart { position: sticky; top: calc(var(--nav-h) + 24px); display: flex; flex-direction: column; max-height: calc(100svh - var(--nav-h) - 40px); background: var(--lift); border-radius: 28px; padding: 24px; animation: up .9s .2s var(--ease) both; }
+.cart-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.cart-head h2 { font-size: var(--lead); }
+.cart-toggle { display: none; border: 0; background: var(--lift2); border-radius: 99px; min-height: 44px; padding: 8px 18px; font-weight: 500; font-size: var(--small); }
+.cart-body { overflow: auto; min-height: 0; }
+.cart .cons { margin: 16px 0 8px; background: var(--deep); border-radius: 18px; padding: 8px; }
+.cart-empty { color: var(--soft); font-size: 1rem; padding: 8px 0 16px; }
+.picked { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.picked li { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 14px; border-radius: 14px; background: var(--navy); font-size: .9375rem; line-height: 1.4; animation: slide-in .45s var(--ease) both; }
+.picked li i { width: 14px; height: 14px; border-radius: 5px; flex: none; }
+.picked li span { flex: 1; }
+.picked li b { display: block; font-weight: 600; }
+.picked li small { color: var(--soft); font-size: var(--small); }
+.picked button { width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: var(--lift); font-size: 1.25rem; line-height: 1; transition: background-color .25s, rotate .35s var(--ease); }
+.picked button:hover { background: var(--gold); color: var(--navy); rotate: 90deg; }
+@keyframes slide-in { from { opacity: 0; translate: 24px 0; } }
+.cart-foot { padding-top: 16px; }
+.cart .btn:disabled { background: var(--navy); }
+.total { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+.total strong { font: 500 2rem/1.2 var(--display); color: var(--gold); font-variant-numeric: lining-nums tabular-nums; }
+
+@media (max-width: 1060px) {
+  .booking-grid { grid-template-columns: 1fr; }
+  .booking-main { padding-bottom: 150px; }
+  .viewport { height: calc(100svh - 372px); min-height: 300px; }
+  .cart { position: fixed; top: auto; left: 0; right: 0; bottom: 0; z-index: 30; max-height: 80svh; border-radius: 24px 24px 0 0; padding: 12px var(--pad) calc(12px + env(safe-area-inset-bottom)); animation: none; }
+  .cart:not(.is-open) { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 12px; }
+  .cart:not(.is-open) .cart-head { grid-column: 2; grid-row: 1; }
+  .cart:not(.is-open) .cart-head h2 { display: none; }
+  .cart:not(.is-open) .cart-foot { display: contents; }
+  .cart:not(.is-open) .total { grid-column: 1; grid-row: 1; justify-content: flex-start; gap: 14px; margin: 0; }
+  .cart:not(.is-open) #next { grid-column: 1 / -1; }
+  .cart-head h2 { font-size: 1.125rem; }
+  .cart-toggle { display: block; }
+  .cart-body { display: none; }
+  .cart.is-open .cart-body { display: block; }
+  .cart.is-open .cons { max-height: 190px; }
+  .cart-foot { padding-top: 8px; }
+  .total { margin-bottom: 8px; }
+  .total strong { font-size: 1.5rem; }
+}
+@media (max-width: 600px) {
+  .booking-main { padding: calc(var(--nav-h) + 22px) 16px 150px; }
+  .booking-head { gap: 2px; margin-bottom: 10px; }
+  .booking-head h1 { font-size: 1.625rem; }
+  .booking-head p { font-size: var(--small); line-height: 1.4; }
+  .toolbar { gap: 6px; margin-bottom: 8px; flex-direction: column; flex-wrap: nowrap; }
+  .legend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .chip { flex-direction: column; justify-content: center; gap: 4px; min-height: 68px; padding: 6px 2px; border-radius: 16px; text-align: center; font-size: .8125rem; }
+  .chip small { font-size: .8125rem; }
+  .chip i { width: 16px; height: 16px; }
+  .zoom { gap: 5px; }
+  .zoom button { flex: 1 0 auto; min-width: 40px; padding-inline: 6px; font-size: var(--small); }
+}
+@media (max-width: 1060px) and (max-height: 540px) {
+  .booking-main { padding: calc(var(--nav-h) + 18px) var(--pad) 88px; }
+  .booking-head { margin-bottom: 8px; }
+  .booking-head h1 { font-size: 1.5rem; }
+  .booking-head p { display: none; }
+  .toolbar { flex-direction: row; flex-wrap: nowrap; gap: 8px; margin-bottom: 8px; overflow-x: auto; scrollbar-width: none; }
+  .legend { display: flex; flex-wrap: nowrap; gap: 6px; }
+  .chip { flex: none; flex-direction: row; min-height: 40px; padding: 4px 12px; font-size: .8125rem; }
+  .chip small { font-size: .75rem; }
+  .zoom { flex: none; }
+  .zoom button { min-height: 40px; }
+  .viewport { height: calc(100svh - var(--nav-h) - 196px); min-height: 150px; }
+  .cart:not(.is-open) { grid-template-columns: 1fr auto auto; padding-block: 8px calc(8px + env(safe-area-inset-bottom)); }
+  .cart:not(.is-open) #next { grid-column: 3; grid-row: 1; width: auto; padding-inline: 24px; }
+  .cart:not(.is-open) .cart-head { grid-column: 2; }
+  .cart.is-open { max-height: calc(100svh - 24px); overflow-y: auto; }
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thanh toán · Khi Ta Còn Mơ</title>
+<meta name="theme-color" content="#0B1849">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/logo-cna-s.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/checkout.css">
+</head>
+<body class="checkout">
+<a class="skip" href="#form">Đến biểu mẫu</a>
+
+<header class="nav nav--flow" data-nav>
+  <div class="nav-bar">
+    <a class="brand" href="index.html" aria-label="Khi Ta Còn Mơ, về trang chủ">
+      <img src="assets/img/logo-cna-s.webp" alt="" width="200" height="204">
+      <span class="brand-text"><b>Khi Ta Còn Mơ</b><small>CNA Musical Hub</small></span>
+    </a>
+    <ol class="steps" aria-label="Tiến trình đặt vé, bước 2 trên 3">
+      <li class="done"><b>✓</b><span>Chọn ghế</span></li>
+      <li aria-current="step"><b>2</b><span>Thanh toán</span></li>
+      <li><b>3</b><span>Hoàn tất</span></li>
+    </ol>
+    <a class="nav-back" href="dat-ve.html"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Đổi ghế</a>
+  </div>
+</header>
+
+<main class="pay">
+  <h1>Giữ chỗ cho giấc mơ</h1>
+  <p class="notice" id="demo" hidden>Bản xem thử: website chưa nối với hệ thống nhận đơn, nên đơn sẽ không được lưu và không có email nào được gửi. Vui lòng chưa chuyển khoản.</p>
+
+  <form id="form" novalidate>
+    <div class="errors" id="errors" role="alert" tabindex="-1" hidden>
+      <h2>Còn thiếu vài thông tin</h2>
+      <ul></ul>
+    </div>
+
+    <fieldset>
+      <legend>Thông tin của bạn</legend>
+      <div class="field">
+        <label for="name">Họ và tên</label>
+        <input id="name" name="name" autocomplete="name" required aria-describedby="name-error">
+        <p class="error" id="name-error"></p>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-error email-hint">
+        <p class="hint" id="email-hint">Xác nhận đặt vé sẽ được gửi đến địa chỉ này.</p>
+        <p class="error" id="email-error"></p>
+      </div>
+      <div class="field">
+        <label for="phone">Số điện thoại</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="phone-error">
+        <p class="error" id="phone-error"></p>
+      </div>
+      <div class="field">
+        <label for="code">Mã giảm giá 5% (nếu có)</label>
+        <div class="code-row">
+          <input id="code" name="code" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="code-status">
+          <button type="button" class="btn btn--ghost" id="apply">Áp dụng</button>
+        </div>
+        <p class="code-status" id="code-status" role="status"></p>
+      </div>
+      <input type="text" name="website" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </fieldset>
+
+    <fieldset class="bank">
+      <legend>Chuyển khoản</legend>
+      <p>Quét mã bằng ứng dụng ngân hàng, hoặc chuyển tay theo thông tin bên dưới, rồi bấm xác nhận.</p>
+      <div class="bank-grid">
+      <figure class="qr">
+        <div class="qr-frame"><canvas id="qr" width="264" height="264" role="img" aria-label="Mã QR chuyển khoản VietQR"></canvas><img class="qr-logo" src="assets/img/logo-cna-s.webp" alt="" width="200" height="204"></div>
+        <figcaption>
+          <b id="qr-amount"></b>
+          <span id="qr-hint">Mã đã điền sẵn số tiền và nội dung.</span>
+          <a class="qr-save" id="qr-save" href="#" download="KTCM-chuyen-khoan.png">Lưu ảnh QR</a>
+        </figcaption>
+      </figure>
+      <dl>
+        <div><dt>Ngân hàng</dt><dd id="b-name"></dd></div>
+        <div><dt>Chủ tài khoản</dt><dd id="b-holder"></dd></div>
+        <div><dt>Số tài khoản</dt><dd id="b-account" class="big"></dd><button type="button" class="copy" data-copy="b-account" aria-label="Sao chép số tài khoản">Sao chép</button></div>
+        <div><dt>Số tiền</dt><dd id="b-amount" class="big"></dd><button type="button" class="copy" data-copy="b-amount" data-digits aria-label="Sao chép số tiền">Sao chép</button></div>
+        <div><dt>Nội dung</dt><dd id="b-note" class="big"></dd><button type="button" class="copy" data-copy="b-note" aria-label="Sao chép nội dung chuyển khoản">Sao chép</button></div>
+      </dl>
+      </div>
+    </fieldset>
+
+    <p class="submit-error" id="submit-error" role="alert" hidden></p>
+    <button type="submit" class="btn btn--wide" id="confirm">Xác nhận đã chuyển khoản</button>
+  </form>
+
+  <aside class="summary" aria-label="Vé của bạn">
+    <div class="ticket">
+      <div class="ticket-top">
+        <img src="assets/img/title.webp" alt="Khi Ta Còn Mơ" width="1300" height="1001">
+        <p><strong>20:00, 9 tháng 1, 2027</strong>Nhà Hát Tuổi Trẻ, 11 Ngô Thì Nhậm, Hà Nội</p>
+      </div>
+      <div class="ticket-bottom">
+        <svg class="cons" id="cons" aria-hidden="true" data-ui></svg>
+        <ul id="lines"></ul>
+        <dl class="sums">
+          <div><dt>Tạm tính</dt><dd id="subtotal"></dd></div>
+          <div id="discount-row" hidden><dt>Giảm 5%</dt><dd id="discount"></dd></div>
+          <div class="grand"><dt>Tổng cộng</dt><dd id="grand"></dd></div>
+        </dl>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/seats.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/vendor/qrcode.js"></script>
+<script src="assets/js/checkout.js"></script>
+</body>
+</html>
