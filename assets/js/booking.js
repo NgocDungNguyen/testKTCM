@@ -153,7 +153,7 @@
       return;
     }
     const g = e.target.closest('.seat');
-    if (g) { setCurrent(g.dataset.id, false); toggle(g.dataset.id); }
+    if (g) { setCurrent(g.dataset.id, false); toggle(g.dataset.id); showView(g.dataset.id, true); }
   });
 
   function showTip(g) {
@@ -251,19 +251,35 @@
 
   let pinch = null;
   const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  // Khi đang chụm ngón: chỉ phóng bằng transform (rẻ, chạy trên GPU).
+  // Nhấc tay mới đổi kích thước thật một lần, thay vì dựng lại 700 ghế ở mỗi lần chạm.
   viewport.addEventListener('touchstart', e => {
     dragged = false;
-    if (e.touches.length === 2) pinch = { d: dist(e.touches), z: zoom };
+    if (e.touches.length === 2) {
+      const r = viewport.getBoundingClientRect();
+      const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left, cy = (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top;
+      pinch = { d: dist(e.touches), z: zoom, target: zoom, cx, cy };
+      map.style.transformOrigin = `${viewport.scrollLeft + cx}px ${viewport.scrollTop + cy}px`;
+      map.style.willChange = 'transform';
+      hideTip();
+    }
   }, { passive: true });
   viewport.addEventListener('touchmove', e => {
     if (pinch && e.touches.length === 2) {
       e.preventDefault();
       dragged = true;
-      const r = viewport.getBoundingClientRect();
-      setZoom(pinch.z * dist(e.touches) / pinch.d, (e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left, (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top);
+      pinch.target = Math.min(maxZoom(), Math.max(1, pinch.z * dist(e.touches) / pinch.d));
+      map.style.transform = `scale(${(pinch.target / pinch.z).toFixed(4)})`;
     }
   }, { passive: false });
-  viewport.addEventListener('touchend', e => { if (e.touches.length < 2) pinch = null; });
+  const endPinch = () => {
+    if (!pinch) return;
+    const p = pinch; pinch = null;
+    map.style.transform = ''; map.style.willChange = ''; map.style.transformOrigin = '';
+    setZoom(p.target, p.cx, p.cy);
+  };
+  viewport.addEventListener('touchend', e => { if (e.touches.length < 2) endPinch(); });
+  viewport.addEventListener('touchcancel', endPinch);
 
   let drag = null;
   viewport.addEventListener('pointerdown', e => {
@@ -292,6 +308,109 @@
     if (compact()) overview(true);          // thấy trọn các hàng của hạng này
     else if (on) centre(SPOTS[c.dataset.tier], true);
   }));
+
+  /* ---------- tầm nhìn từ ghế ---------- */
+  // Mô hình ước lượng (mét): mép sân khấu z = 0, khán phòng về phía z dương, sân khấu cao 1 m.
+  const sv = $('#seatview'), scene = $('#sv-scene');
+  const W = 320, H = 180, F = 230;
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const norm = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+
+  function eyeOf(s) {
+    if (s.floor === 2) return [s.x * 0.52, 6.6 + (s.y - 27.2) * 0.45, 15 + (s.y - 27.2) * 0.95];
+    return [s.x * 0.52, 1.15 + s.rowIndex * 0.14, 2 + s.y * 0.92];
+  }
+  function camera(eye) {
+    const f = norm(sub([0, 3, -4], eye)), r = norm(cross(f, [0, 1, 0])), u = cross(r, f);
+    return p => { const d = sub(p, eye), z = Math.max(0.05, dot(d, f)); return [W / 2 + F * dot(d, r) / z, H / 2 - F * dot(d, u) / z, z]; };
+  }
+  const pts = (P, list) => list.map(p => P(p).slice(0, 2).map(n => n.toFixed(1)).join(' ')).join(' L');
+  const poly = (P, list, attrs) => `<path d="M${pts(P, list)}Z" ${attrs}/>`;
+
+  function drawScene(s) {
+    const eye = eyeOf(s), P = camera(eye);
+    let g = `<defs>
+      <linearGradient id="svg-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07102F"/><stop offset="1" stop-color="#1F327F"/></linearGradient>
+      <linearGradient id="svg-stage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4317"/><stop offset="1" stop-color="#b98a22"/></linearGradient>
+      <linearGradient id="svg-beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBEDE3" stop-opacity=".05"/><stop offset="1" stop-color="#EBEDE3" stop-opacity=".32"/></linearGradient>
+    </defs><rect width="${W}" height="${H}" fill="#050B22"/>`;
+    // phông nền, trăng, sao
+    g += poly(P, [[-7, 1, -9], [7, 1, -9], [7, 9, -9], [-7, 9, -9]], 'fill="url(#svg-back)"');
+    const m = P([2.6, 6.4, -8.95]), mr = F * 0.95 / m[2];
+    g += `<circle cx="${m[0].toFixed(1)}" cy="${m[1].toFixed(1)}" r="${mr.toFixed(1)}" fill="#E4B028"/><circle cx="${(m[0] + mr * .45).toFixed(1)}" cy="${(m[1] - mr * .3).toFixed(1)}" r="${(mr * .85).toFixed(1)}" fill="#0d1a52"/>`;
+    [[-4.5, 7.6], [-2.2, 8.2], [-5.6, 5.4], [0.4, 7.1], [5.2, 8.1], [-1, 5.9]].forEach(([x, y]) => {
+      const p = P([x, y, -8.95]);
+      g += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${Math.max(.6, F * .05 / p[2]).toFixed(1)}" fill="#EBEDE3"/>`;
+    });
+    // sàn sân khấu và cánh gà
+    g += poly(P, [[-7, 1, -9], [7, 1, -9], [7, 1, 0], [-7, 1, 0]], 'fill="url(#svg-stage)"');
+    [-1, 1].forEach(side => [-2.2, -5.2].forEach(z => {
+      g += poly(P, [[side * 6, 1, z], [side * 4.9, 1, z], [side * 4.9, 8.4, z], [side * 6, 8.4, z]], 'fill="#152567"');
+    }));
+    // hai nhân vật dưới hai luồng đèn
+    [[-1.1, '#E4B028'], [1.2, '#9DB2FF']].forEach(([x, c]) => {
+      const z = -3.6;
+      g += poly(P, [[x - 0.15, 9.5, z], [x + 0.15, 9.5, z], [x + 1, 1, z], [x - 1, 1, z]], 'fill="url(#svg-beam)"');
+      const feet = P([x, 1, z]), head = P([x, 2.62, z]), sc = F / feet[2];
+      g += `<path d="M${(feet[0] - .3 * sc).toFixed(1)} ${feet[1].toFixed(1)}L${(feet[0] + .3 * sc).toFixed(1)} ${feet[1].toFixed(1)}L${(head[0] + .22 * sc).toFixed(1)} ${(head[1] + .26 * sc).toFixed(1)}L${(head[0] - .22 * sc).toFixed(1)} ${(head[1] + .26 * sc).toFixed(1)}Z" fill="${c}"/>`;
+      g += `<circle cx="${head[0].toFixed(1)}" cy="${head[1].toFixed(1)}" r="${(.13 * sc).toFixed(1)}" fill="${c}"/>`;
+    });
+    // khung sân khấu (tường có ô mở) và mặt trước sân khấu
+    const a = P([-6, 1, -0.4]), b = P([6, 1, -0.4]), c = P([6, 8.2, -0.4]), d = P([-6, 8.2, -0.4]);
+    const hole = [a, b, c, d].map(p => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' L');
+    g += `<path fill-rule="evenodd" fill="#0B1849" d="M-2000 -2000H2320V2180H-2000Z M${hole}Z"/>`;
+    g += `<path d="M${d[0].toFixed(1)} ${d[1].toFixed(1)}L${c[0].toFixed(1)} ${c[1].toFixed(1)}" stroke="#E4B028" stroke-width="1.5"/>`;
+    g += poly(P, [[-7, 0, 0.02], [7, 0, 0.02], [7, 1, 0.02], [-7, 1, 0.02]], 'fill="#07102F"');
+    g += poly(P, [[-7, 1, 0.02], [7, 1, 0.02]], 'stroke="#E4B028" stroke-width="1.2" fill="none"');
+    // phía trước mặt: lan can tầng 2 hoặc đầu khán giả hàng trên
+    if (s.floor === 2) {
+      g += poly(P, [[eye[0] - 4, eye[1] - 0.75, eye[2] - 1.1], [eye[0] + 4, eye[1] - 0.75, eye[2] - 1.1], [eye[0] + 4, eye[1] - 3, eye[2] - 1.1], [eye[0] - 4, eye[1] - 3, eye[2] - 1.1]], 'fill="#07102F"');
+      g += poly(P, [[eye[0] - 4, eye[1] - 0.75, eye[2] - 1.1], [eye[0] + 4, eye[1] - 0.75, eye[2] - 1.1]], 'stroke="#E4B028" stroke-width="2" fill="none"');
+    } else if (s.rowIndex > 0) {
+      [-0.8, -0.27, 0.27, 0.8].forEach(dx => {
+        const p = P([eye[0] + dx, eye[1] - 0.2, eye[2] - 0.92]), sc = F / p[2];
+        g += `<ellipse cx="${p[0].toFixed(1)}" cy="${(p[1] + .12 * sc).toFixed(1)}" rx="${(.1 * sc).toFixed(1)}" ry="${(.13 * sc).toFixed(1)}" fill="#02061a" opacity=".92"/>`;
+        g += `<rect x="${(p[0] - .24 * sc).toFixed(1)}" y="${(p[1] + .3 * sc).toFixed(1)}" width="${(.48 * sc).toFixed(1)}" height="${(.6 * sc).toFixed(1)}" rx="${(.12 * sc).toFixed(1)}" fill="#02061a" opacity=".92"/>`;
+      });
+    }
+    return g;
+  }
+
+  function facts(s) {
+    const e = eyeOf(s);
+    const dist = Math.hypot(e[0], e[2], s.floor === 2 ? e[1] - 1 : 0);
+    const ang = Math.atan2(e[0], e[2] + 4) * 180 / Math.PI;
+    const side = Math.abs(ang) < 5 ? 'Chính diện' : `Chếch ${ang < 0 ? 'trái' : 'phải'} ${Math.round(Math.abs(ang))}°`;
+    return { dist: `≈ ${Math.round(dist)} m`, side, floor: s.floor === 2 ? 'Tầng 2, nhìn xuống' : `Tầng 1, hàng ${s.row}` };
+  }
+
+  let svId = null, svClosed = false;
+  function showView(id, force) {
+    if (!sv || (svClosed && !force)) return;
+    if (force) svClosed = false;
+    const s = byId.get(id);
+    if (!s || id === svId) { if (s) sv.hidden = false; return; }
+    svId = id;
+    const f = facts(s), t = TIERS[s.tier];
+    scene.innerHTML = drawScene(s);
+    scene.setAttribute('aria-label', `Mô phỏng tầm nhìn từ ghế ${short(s)}: cách sân khấu ${f.dist.replace('≈ ', 'khoảng ')}, ${f.side.toLowerCase()}, ${f.floor}`);
+    $('#sv-seat').textContent = `Tầm nhìn từ ghế ${short(s)}`;
+    $('#sv-tier').textContent = `${t.name} · ${vnd(t.price)}`;
+    $('#sv-tier').style.setProperty('--c', t.color);
+    $('#sv-dist').textContent = f.dist;
+    $('#sv-angle').textContent = f.side;
+    $('#sv-floor').textContent = f.floor;
+    sv.hidden = false;
+    document.body.classList.add('sv-open');
+    sv.classList.remove('is-new'); void sv.offsetWidth; sv.classList.add('is-new');
+  }
+  if (sv) {
+    $('.sv-close').addEventListener('click', () => { sv.hidden = true; svClosed = true; document.body.classList.remove('sv-open'); });
+    map.addEventListener('pointerover', e => { const g = e.target.closest('.seat'); if (g && e.pointerType === 'mouse') showView(g.dataset.id); });
+    map.addEventListener('focusin', e => { const g = e.target.closest('.seat'); if (g && g.matches(':focus-visible')) showView(g.dataset.id); });
+  }
 
   /* ---------- giỏ trên điện thoại, đi tiếp ---------- */
   $('.cart-toggle').addEventListener('click', e => {

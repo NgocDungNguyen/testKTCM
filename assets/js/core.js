@@ -37,14 +37,15 @@
     canvas.setAttribute('aria-hidden', 'true');
     document.body.prepend(canvas);
     const ctx = canvas.getContext('2d');
+    const lite = matchMedia('(hover: none), (max-width: 960px)').matches;
     let w = 0, h = 0, stars = [], shoot = null, nextShoot = 2400, px = 0, py = 0, tx = 0, ty = 0, raf = 0, last = 0;
 
     function resize() {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const dpr = Math.min(devicePixelRatio || 1, lite ? 1.25 : 2);
       w = innerWidth; h = innerHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(260, w * h / 5200));
+      const count = Math.round(Math.min(lite ? 110 : 260, w * h / (lite ? 4200 : 5200)));
       stars = Array.from({ length: count }, () => {
         const depth = Math.random();
         return {
@@ -99,10 +100,13 @@
       ctx.globalAlpha = 1;
     }
 
-    function loop(now) { draw(now); raf = requestAnimationFrame(loop); }
+    // điện thoại: vẽ 30 hình/giây là đủ mượt cho sao lấp lánh, đỡ nửa công việc
+    let prev = 0;
+    function loop(now) { if (!lite || now - prev > 31) { prev = now; draw(now); } raf = requestAnimationFrame(loop); }
     function start() { cancelAnimationFrame(raf); if (!reduce.matches && !document.hidden) raf = requestAnimationFrame(loop); else draw(performance.now()); }
 
-    addEventListener('resize', resize);
+    // thanh địa chỉ trên điện thoại co giãn liên tục: chỉ dựng lại khi đổi chiều rộng hoặc cao hẳn ra
+    addEventListener('resize', () => { if (innerWidth !== w || Math.abs(innerHeight - h) > 160) resize(); });
     addEventListener('pointermove', e => { tx = e.clientX / w - 0.5; ty = e.clientY / h - 0.5; }, { passive: true });
     document.addEventListener('visibilitychange', start);
     reduce.addEventListener('change', start);
@@ -374,7 +378,38 @@
     setTimeout(() => play(resumed ? 700 : 2000), curtain ? 1250 : 0);
   }
 
+  /* ---------- đếm ngược đến giờ mở màn ---------- */
+  function countdown() {
+    const at = Date.parse((window.KTCM_CONFIG || {}).SHOW_AT || '');
+    if (!at) return;
+    const tags = document.querySelectorAll('[data-countdown]');
+    const vnDate = t => new Date(t + 7 * 3600e3).toISOString().slice(0, 10);   // ngày theo giờ Việt Nam
+    function label(now) {
+      const ms = at - now;
+      if (ms <= -3 * 3600e3) return 'Đã hạ màn';
+      if (ms <= 0) return 'Đang diễn';
+      if (vnDate(now) === vnDate(at)) return ms < 3600e3 ? 'Sắp mở màn' : 'Tối nay, 20:00';
+      const days = Math.round((Date.parse(vnDate(at)) - Date.parse(vnDate(now))) / 864e5);
+      return days === 1 ? 'Ngày mai, 20:00' : `Còn ${days} ngày`;
+    }
+    function tick() {
+      const now = Date.now(), ms = Math.max(0, at - now), text = label(now);
+      tags.forEach(el => { if (el.textContent !== text) el.textContent = text; el.hidden = false; });
+      // đèn khán phòng dịu dần trong 60 ngày cuối
+      root.style.setProperty('--house', Math.min(1, Math.max(0, 1 - ms / (60 * 864e5))).toFixed(3));
+    }
+    tick();
+    setInterval(tick, 60e3);   // nhãn chỉ đổi theo ngày/giờ, không cần mỗi giây
+  }
+
   window.KTCMUI = { store, fetchBooked, burst, constellation, reduce, fine, STAR_PATH };
+
+  /* ---------- tạm dừng hoạt ảnh ngoài màn hình ---------- */
+  function offscreen() {
+    if (!('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(entries => entries.forEach(en => en.target.classList.toggle('is-off', !en.isIntersecting)), { rootMargin: '120px 0px' });
+    document.querySelectorAll('main > section, .ribbon, .cta, .foot').forEach(el => io.observe(el));
+  }
 
   root.classList.add('js');
   sky();
@@ -384,4 +419,6 @@
   nav();
   cursor();
   music();
+  countdown();
+  offscreen();
 })();

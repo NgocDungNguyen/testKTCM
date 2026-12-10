@@ -314,3 +314,22 @@ main > .org {
   .js [data-wipe] img { scale: 1; }
   .arch { border-radius: 999px 999px 24px 24px; }
 }
+
+/* ---------- đếm ngược + đèn khán phòng ---------- */
+.houselights { position: fixed; inset: 0; z-index: 40; pointer-events: none; background: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 55%, rgb(2 6 26 / .95) 100%); opacity: calc(var(--house, 0) * .75); transition: opacity 3s ease 1.4s; }
+.cd { margin: 48px 0 8px; padding: 32px; border-radius: 28px; background: radial-gradient(120% 140% at 50% 0%, var(--lift2), var(--lift) 60%); border: 1px solid rgb(228 176 40 / .25); }
+.cd-kicker { margin: 0; font: 500 clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem)/1.2 var(--display); color: var(--ivory); }
+.cd-kicker span { color: var(--gold); }
+.cd-note { margin: 12px 0 0; color: var(--soft); font-size: .875rem; }
+@media (max-width: 600px) { .cd { padding: 20px; border-radius: 22px; } }
+
+/* ---------- hiệu năng trên điện thoại ---------- */
+@media (hover: none), (max-width: 960px) {
+  .aurora i { filter: none; animation: none; -webkit-mask-image: radial-gradient(closest-side, #000 20%, transparent); mask-image: radial-gradient(closest-side, #000 20%, transparent); }
+  .moon { filter: none; }
+  .arch { animation: none; border-radius: 999px 999px 24px 24px; }
+  .hero-date .ch { animation: letter 1s var(--ease) both; animation-delay: calc(.3s + var(--i) * 40ms); }
+  .title-art img { filter: none; }
+  .title-art { filter: none !important; }
+  .ribbon-track svg { animation: none; }
+}

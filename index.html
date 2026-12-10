@@ -39,7 +39,7 @@
       <span class="nav-ind" aria-hidden="true"></span>
     </nav>
     <div class="nav-end">
-      <span class="nav-date"><i aria-hidden="true"></i>9.1.2027 · 20:00</span>
+      <span class="nav-date"><i aria-hidden="true"></i><b data-countdown hidden></b><span class="nav-date-when">9.1.2027 · 20:00</span></span>
       <a class="btn btn--nav btn--shine" href="dat-ve.html" data-magnetic><span>Đặt vé</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <button type="button" class="sound" id="sound" aria-pressed="false" aria-label="Bật nhạc nền" title="Nhạc nền">
         <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -68,6 +68,8 @@
   </div>
 </div>
 
+<div class="houselights" aria-hidden="true"></div>
+
 <main id="noi-dung">
 
   <section class="hero" id="dau-trang">
@@ -83,7 +85,7 @@
           <animateMotion dur="14s" repeatCount="indefinite"><mpath href="#orbit-path"/></animateMotion></g>
       </svg>
       <h1 class="title-art">
-        <img src="assets/img/title.webp" alt="Khi Ta Còn Mơ" width="1300" height="1001" fetchpriority="high">
+        <img src="assets/img/title.webp" srcset="assets/img/title-700.webp 700w, assets/img/title.webp 1300w" sizes="(max-width: 960px) min(92vw, 560px), 46vw" alt="Khi Ta Còn Mơ" width="1300" height="1001" fetchpriority="high" decoding="async">
         <span class="shine" aria-hidden="true"></span>
       </h1>
     </div>
@@ -124,7 +126,7 @@
       </div>
     </div>
     <figure class="wide" data-parallax data-wipe>
-      <img src="assets/img/dreamer.jpg" alt="Bóng một khán giả lặng nhìn hai diễn viên trên sân khấu dưới ánh đèn vàng" width="1199" height="809" loading="lazy">
+      <img src="assets/img/dreamer.jpg" alt="Bóng một khán giả lặng nhìn hai diễn viên trên sân khấu dưới ánh đèn vàng" width="1199" height="809" loading="lazy" decoding="async">
     </figure>
   </section>
 
@@ -133,19 +135,19 @@
     <div class="panels-track">
     <div class="panels" data-reveal>
       <article class="panel is-open" tabindex="0">
-        <img src="assets/img/curtain-singer.jpg" alt="Nữ nghệ sĩ hát bên cây đàn piano trong ánh đèn vàng" width="880" height="1100" loading="lazy">
+        <img src="assets/img/curtain-singer.jpg" alt="Nữ nghệ sĩ hát bên cây đàn piano trong ánh đèn vàng" width="880" height="1100" loading="lazy" decoding="async">
         <div class="panel-text"><h3>Ánh Dương</h3><p>Ca nhạc sĩ trẻ khao khát được hát những ca khúc do chính mình sáng tác.</p></div>
       </article>
       <article class="panel" tabindex="0">
-        <img src="assets/img/projector.jpg" alt="Màn hình máy quay ghi hình một chàng trai trong đêm" width="825" height="1100" loading="lazy">
+        <img src="assets/img/projector.jpg" alt="Màn hình máy quay ghi hình một chàng trai trong đêm" width="825" height="1100" loading="lazy" decoding="async">
         <div class="panel-text"><h3>Thái Huy</h3><p>Diễn viên trẻ nuôi giấc mơ được tỏa sáng trên màn ảnh bằng tài năng của mình.</p></div>
       </article>
       <article class="panel" tabindex="0">
-        <img src="assets/img/tango.jpg" alt="Bóng một cặp đôi in trên trang bản nhạc Can't Help Falling in Love" width="825" height="1100" loading="lazy">
+        <img src="assets/img/tango.jpg" alt="Bóng một cặp đôi in trên trang bản nhạc Can't Help Falling in Love" width="825" height="1100" loading="lazy" decoding="async">
         <div class="panel-text"><h3>Tình yêu</h3><p>Sợi dây liên kết những trái tim, khiến hai thế giới tưởng chừng độc lập có thể cùng tồn tại trong một miền cảm xúc.</p></div>
       </article>
       <article class="panel" tabindex="0">
-        <img src="assets/img/red-stage.jpg" alt="Đôi bàn tay vươn về phía luồng sáng" width="736" height="724" loading="lazy">
+        <img src="assets/img/red-stage.jpg" alt="Đôi bàn tay vươn về phía luồng sáng" width="736" height="724" loading="lazy" decoding="async">
         <div class="panel-text"><h3>Ước Mơ và Thực Tại</h3><p>Khi những giấc mơ chạm ngõ hiện thực, những điều chẳng thể ngờ tới cũng dần hé lộ.</p></div>
       </article>
     </div>
@@ -177,7 +179,7 @@
         <path class="moon-star moon-star--2" d="M170 66C170.6 70 172 71.4 176 72C172 72.6 170.6 74 170 78C169.4 74 168 72.6 164 72C168 71.4 169.4 70 170 66Z"/>
       </svg>
       <figure class="arch" data-parallax>
-        <img src="assets/img/night-sky.jpg" alt="Những chiếc cúp hình máy hát lấp lánh trong ánh đèn" width="236" height="354" loading="lazy">
+        <img src="assets/img/night-sky.jpg" alt="Những chiếc cúp hình máy hát lấp lánh trong ánh đèn" width="236" height="354" loading="lazy" decoding="async">
       </figure>
     </div>
   </section>
@@ -189,7 +191,7 @@
         <g class="orbit-spin"><path transform="translate(188 2)" d="M12 0C12.8 7.4 16.6 11.2 24 12C16.6 12.8 12.8 16.6 12 24C11.2 16.6 7.4 12.8 0 12C7.4 11.2 11.2 7.4 12 0Z"/></g>
         <g class="orbit-spin orbit-spin--rev"><path transform="translate(188 374)" d="M12 0C12.8 7.4 16.6 11.2 24 12C16.6 12.8 12.8 16.6 12 24C11.2 16.6 7.4 12.8 0 12C7.4 11.2 11.2 7.4 12 0Z"/></g>
       </svg>
-      <img src="assets/img/logo-cna.webp" alt="Logo CNA Musical Hub, Connect Musical Hearts" width="720" height="733" loading="lazy">
+      <img src="assets/img/logo-cna.webp" alt="Logo CNA Musical Hub, Connect Musical Hearts" width="720" height="733" loading="lazy" decoding="async">
     </div>
     <div class="org-text">
       <h2 id="h-org" data-split>Ban tổ chức</h2>
@@ -198,7 +200,7 @@
       <p data-reveal style="--d:240ms">Thông qua những sản phẩm sân khấu được đầu tư về nội dung và sáng tạo, CNA Musical Hub mong muốn tạo nên không gian để những người yêu nghệ thuật được kể câu chuyện của mình, kết nối với khán giả và lan tỏa những giá trị cảm xúc qua sân khấu.</p>
     </div>
     <figure class="org-art" data-wipe>
-      <img src="assets/img/degas.jpg" alt="Các thành viên CNA Musical Hub chụp ảnh cùng nhau trước tấm màn đỏ" width="1800" height="1013" loading="lazy">
+      <img src="assets/img/degas.jpg" alt="Các thành viên CNA Musical Hub chụp ảnh cùng nhau trước tấm màn đỏ" width="1800" height="1013" loading="lazy" decoding="async">
     </figure>
   </section>
 
@@ -210,6 +212,10 @@
         <text><textPath href="#badge-circle">Khi Ta Còn Mơ · 09.01.2027 · 20:00 · Hà Nội · </textPath></text>
         <path class="badge-star" d="M100 74C102 92 108 98 126 100C108 102 102 108 100 126C98 108 92 102 74 100C92 98 98 92 100 74Z"/>
       </svg>
+    </div>
+    <div class="cd" data-reveal>
+      <p class="cd-kicker"><span data-countdown hidden></span> đến giờ mở màn</p>
+      <p class="cd-note">Mỗi ngày trôi qua, đèn khán phòng trên trang này lại dịu xuống một chút.</p>
     </div>
     <dl>
       <div data-reveal><dt>Ngày</dt><dd>9 tháng 1, 2027</dd></div>

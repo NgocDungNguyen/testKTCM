@@ -114,7 +114,11 @@ button:disabled { cursor: not-allowed; }
 
 .nav-end { display: flex; align-items: center; gap: 10px; flex: none; }
 .nav-date { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; background: rgb(235 237 227 / .08); font-size: .8125rem; font-weight: 500; white-space: nowrap; font-variant-numeric: lining-nums; }
-.nav-date i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.nav-date i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); animation: pulse-dot 2.4s ease-in-out infinite; }
+.nav-date b { font-weight: 600; color: var(--gold); }
+.nav-date b:not([hidden]) + .nav-date-when::before { content: '· '; }
+@keyframes pulse-dot { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .nav-date i { animation: none; } }
 .btn--nav { min-height: 48px; padding: 10px 22px; }
 
 /* nút nhạc nền */
@@ -214,6 +218,9 @@ button:disabled { cursor: not-allowed; }
 
 @media (max-width: 1180px) { .nav-date { display: none; } }
 @media (max-width: 960px) {
+  /* menu thu vào nút burger: nhường chỗ cho "Còn X ngày" */
+  .nav-date:has(b:not([hidden])) { display: flex; }
+  .nav-date-when { display: none; }
   :root { --nav-h: 60px; }
   .nav { top: 8px; }
   .nav-links { display: none; }
@@ -231,8 +238,11 @@ button:disabled { cursor: not-allowed; }
   /* điện thoại: chỉ giữ logo, nhường chỗ cho ba nút bên phải */
   .nav .brand-text { display: none; }
   .nav-bar { gap: 12px; padding-left: 14px; }
-  .nav-end { gap: 12px; }
+  .nav-end { gap: 10px; }
+  .nav-date { padding: 7px 11px; font-size: .75rem; }
+  .nav-date i { display: none; }
 }
+@media (max-width: 374px) { .nav-date { display: none !important; } }
 @media (max-width: 420px) {
   .nav--flow .brand { display: none; }
   .nav--flow .nav-bar { padding-left: 16px; }
@@ -254,4 +264,14 @@ button:disabled { cursor: not-allowed; }
   .js [data-reveal] { opacity: 1; transform: none; }
   .js [data-split] .w > span { translate: none; rotate: none; }
   .btn--shine::after { display: none; }
+}
+
+/* ---------- hiệu năng ---------- */
+/* hoạt ảnh của phần đang ở ngoài màn hình thì tạm dừng */
+.is-off, .is-off *, .is-off *::before, .is-off *::after { animation-play-state: paused !important; }
+/* điện thoại và máy cảm ứng: bỏ các lớp làm mờ tốn GPU, giữ nguyên dáng vẻ */
+@media (hover: none), (max-width: 960px) {
+  .nav.is-solid .nav-bar, .nav--flow .nav-bar { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(7 16 47 / .95); }
+  .menu::before, .menu::after { filter: none; animation: none; -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); }
+  .btn--shine::after { filter: none; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .5), transparent); }
 }

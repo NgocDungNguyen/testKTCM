@@ -40,7 +40,7 @@
 <main class="booking-main">
   <div class="booking-head">
     <h1>Chọn ghế của bạn</h1>
-    <p><span>20:00, 9 tháng 1, 2027</span><span>Nhà Hát Tuổi Trẻ, 11 Ngô Thì Nhậm, Hà Nội</span></p>
+    <p><span>20:00, 9 tháng 1, 2027</span><span>Nhà Hát Tuổi Trẻ, 11 Ngô Thì Nhậm, Hà Nội</span><span class="cd-tag" data-countdown hidden></span></p>
   </div>
 
   <div class="booking-grid">
@@ -71,6 +71,19 @@
     </section>
 
     <aside class="cart" aria-label="Ghế đã chọn">
+      <figure class="seatview" id="seatview" hidden>
+        <figcaption>
+          <span><b id="sv-seat">Tầm nhìn từ ghế</b><small id="sv-tier"></small></span>
+          <button type="button" class="sv-close" aria-label="Đóng tầm nhìn từ ghế">×</button>
+        </figcaption>
+        <svg id="sv-scene" viewBox="0 0 320 180" role="img" aria-label="Mô phỏng tầm nhìn từ ghế"></svg>
+        <dl class="sv-facts">
+          <div><dt>Khoảng cách</dt><dd id="sv-dist"></dd></div>
+          <div><dt>Góc nhìn</dt><dd id="sv-angle"></dd></div>
+          <div><dt>Vị trí</dt><dd id="sv-floor"></dd></div>
+        </dl>
+        <p class="sv-note">Hình minh họa, khoảng cách ước tính</p>
+      </figure>
       <div class="cart-head">
         <h2>Chòm sao của bạn</h2>
         <button type="button" class="cart-toggle" aria-expanded="false" aria-controls="cart-body">Xem ghế</button>

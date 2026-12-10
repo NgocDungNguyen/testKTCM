@@ -130,44 +130,57 @@
   const parallax = $$('[data-parallax]');
   const footMark = $('.foot-mark');
   const org = $('.org');
-  let queued = false;
+  const lite = matchMedia('(hover: none), (max-width: 960px)');
+  let queued = false, lastP = -1, lastIdx = -1;
+  const last = new Map();
+  // chỉ ghi khi giá trị đổi, tránh bắt trình duyệt tính lại kiểu cho cả khối
+  const put = (el, prop, v) => { const k = el; let m = last.get(k); if (!m) last.set(k, m = {}); if (m[prop] !== v) { m[prop] = v; el.style.setProperty(prop, v); } };
   function onScroll() {
     queued = false;
-    const vh = innerHeight;
     if (reduce.matches) return;
-    const r = question.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, (-r.top + vh * 0.25) / (r.height - vh * 0.8)));
-    question.style.setProperty('--p', p.toFixed(3));
-    words.forEach((w, i) => w.classList.toggle('on', i < p * words.length * 1.08));
-    stars.forEach((s, i) => s.classList.toggle('on', p > i / stars.length));
-
-    // điện thoại: tiến độ cuộn qua khung ghim quyết định phần nào mở
-    if (stacked.matches && track) {
-      const r = track.getBoundingClientRect(), stage = panelBox.offsetHeight;
-      const prog = Math.min(1, Math.max(0, -(r.top - panelTop()) / Math.max(1, r.height - stage)));
-      const idx = Math.min(panels.length - 1, Math.floor(prog * panels.length));
-      if (!panels[idx].classList.contains('is-open')) open(panels[idx]);
+    const vh = innerHeight, y = scrollY;
+    // 1) đọc hết vị trí trước
+    const q = question.getBoundingClientRect();
+    const tr = stacked.matches && track ? track.getBoundingClientRect() : null;
+    const stage = tr ? panelBox.offsetHeight : 0, pTop = tr ? panelTop() : 0;
+    const par = parallax.map(el => el.getBoundingClientRect());
+    const o = org.getBoundingClientRect();
+    const f = footMark.getBoundingClientRect();
+    // 2) rồi mới ghi
+    if (q.bottom > 0 && q.top < vh) {
+      const p = Math.round(Math.min(1, Math.max(0, (-q.top + vh * 0.25) / (q.height - vh * 0.8))) * 400) / 400;
+      if (p !== lastP) {
+        lastP = p;
+        put(question, '--p', p.toFixed(3));
+        words.forEach((w, i) => w.classList.toggle('on', i < p * words.length * 1.08));
+        stars.forEach((st, i) => st.classList.toggle('on', p > i / stars.length));
+      }
     }
-
-    parallax.forEach(el => {
-      const b = el.getBoundingClientRect();
+    if (tr && tr.bottom > 0 && tr.top < vh) {
+      const prog = Math.min(1, Math.max(0, -(tr.top - pTop) / Math.max(1, tr.height - stage)));
+      const idx = Math.min(panels.length - 1, Math.floor(prog * panels.length));
+      if (idx !== lastIdx) { lastIdx = idx; open(panels[idx]); }
+    }
+    par.forEach((b, i) => {
       if (b.bottom < 0 || b.top > vh) return;
       const t = (b.top + b.height / 2 - vh / 2) / vh;
-      el.style.setProperty('--py', `${(t * -b.height * 0.08).toFixed(1)}px`);
+      put(parallax[i], '--py', `${Math.round(t * -b.height * 0.08)}px`);
     });
-
     // vòm của phần ban tổ chức duỗi phẳng dần khi cuộn tới
-    const o = org.getBoundingClientRect();
-    const flat = Math.min(1, Math.max(0, (vh - o.top) / vh));
-    org.style.setProperty('--curve-h', `${Math.round((1 - flat) * (innerWidth < 600 ? 60 : 160))}px`);
-
-    const f = footMark.getBoundingClientRect();
-    const grow = Math.min(1, Math.max(0, (vh - f.top) / (f.height + 120)));
-    footMark.style.setProperty('--mk', (0.92 + grow * 0.08).toFixed(3));
-
-    const heroOut = Math.min(1, scrollY / vh);
-    art.style.setProperty('--sc', (1 - heroOut * 0.12).toFixed(3));
-    art.style.setProperty('--bl', `${(heroOut * 6).toFixed(1)}px`);
+    if (o.top < vh * 1.2 && o.bottom > 0) {
+      const flat = Math.min(1, Math.max(0, (vh - o.top) / vh));
+      put(org, '--curve-h', `${Math.round((1 - flat) * (innerWidth < 600 ? 60 : 160) / 4) * 4}px`);
+    }
+    if (f.top < vh && f.bottom > 0) {
+      const grow = Math.min(1, Math.max(0, (vh - f.top) / (f.height + 120)));
+      put(footMark, '--mk', (0.92 + grow * 0.08).toFixed(3));
+    }
+    if (y < vh * 1.2) {
+      const heroOut = Math.min(1, y / vh);
+      put(art, '--sc', (1 - heroOut * 0.12).toFixed(3));
+      // làm mờ tên vở khi cuộn rất tốn trên điện thoại: chỉ dùng trên máy tính
+      if (!lite.matches) put(art, '--bl', `${(heroOut * 6).toFixed(1)}px`);
+    }
   }
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('resize', onScroll);
@@ -206,10 +219,13 @@
     });
     tierLinks.forEach(a => a.classList.toggle('is-lit', a.dataset.tier === id));
   }
+  // chỉ tự đổi hạng khi sơ đồ thu nhỏ đang trên màn hình: 387 chấm chuyển màu rất tốn nếu chạy ngầm
+  let miniOn = !('IntersectionObserver' in window);
   function cycle() {
     clearInterval(auto);
-    if (!reduce.matches) auto = setInterval(() => { current = (current + 1) % 3; light(order[current]); }, 3200);
+    if (!reduce.matches && miniOn) auto = setInterval(() => { current = (current + 1) % 3; light(order[current]); }, 3200);
   }
+  if (!miniOn) new IntersectionObserver(([en]) => { miniOn = en.isIntersecting; if (miniOn) cycle(); else clearInterval(auto); }).observe(mini);
   tierLinks.forEach(a => {
     const on = () => { clearInterval(auto); current = order.indexOf(a.dataset.tier); light(a.dataset.tier); };
     a.addEventListener('pointerenter', on);
