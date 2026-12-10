@@ -41,6 +41,10 @@
     <div class="nav-end">
       <span class="nav-date"><i aria-hidden="true"></i>9.1.2027 · 20:00</span>
       <a class="btn btn--nav btn--shine" href="dat-ve.html" data-magnetic><span>Đặt vé</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M9 6h9v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button type="button" class="sound" id="sound" aria-pressed="false" aria-label="Bật nhạc nền" title="Nhạc nền">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      </button>
       <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Mở menu"><i></i><i></i></button>
     </div>
     <span class="nav-progress" aria-hidden="true"></span>
@@ -126,6 +130,7 @@
 
   <section class="duo" aria-labelledby="h-duo">
     <h2 id="h-duo" data-split>Hai người, hai giấc mơ</h2>
+    <div class="panels-track">
     <div class="panels" data-reveal>
       <article class="panel is-open" tabindex="0">
         <img src="assets/img/curtain-singer.jpg" alt="Bóng người nghệ sĩ ôm đàn sau tấm màn sân khấu" width="1024" height="753" loading="lazy">
@@ -137,12 +142,13 @@
       </article>
       <article class="panel" tabindex="0">
         <img src="assets/img/tango.jpg" alt="Đôi chân của một cặp đôi đang khiêu vũ trên sân khấu" width="1024" height="683" loading="lazy">
-        <div class="panel-text"><h3>Tình yêu</h3><p>Giữa những thất bại và cơ hội là tình yêu.</p></div>
+        <div class="panel-text"><h3>Tình yêu</h3><p>Sợi dây liên kết những trái tim, khiến hai thế giới tưởng chừng độc lập có thể cùng tồn tại trong một miền cảm xúc.</p></div>
       </article>
       <article class="panel" tabindex="0">
         <img src="assets/img/red-stage.jpg" alt="Các vũ công váy đỏ trong ánh đèn sân khấu" width="1024" height="824" loading="lazy">
         <div class="panel-text"><h3>Lựa chọn</h3><p>Những đánh đổi mà họ chưa từng nghĩ đến.</p></div>
       </article>
+    </div>
     </div>
   </section>
 
@@ -258,6 +264,7 @@
 <script src="assets/js/config.js"></script>
 <script src="assets/js/seats.js"></script>
 <script src="assets/js/core.js"></script>
+<audio id="bgm" src="assets/audio/lofi.mp3" loop preload="none"></audio>
 <script src="assets/js/home.js"></script>
 </body>
 </html>

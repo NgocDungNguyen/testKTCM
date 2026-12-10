@@ -66,7 +66,7 @@
 .hero-info > :nth-child(4) { animation-delay: .24s; }
 .hero-info > :nth-child(5) { animation-delay: .32s; }
 @keyframes up { from { opacity: 0; translate: 0 28px; } }
-.hero-what { font-size: var(--lead); line-height: 1.4; max-width: 22ch; }
+.hero-what { font-size: var(--lead); line-height: 1.4; max-width: 26ch; text-transform: uppercase; letter-spacing: .04em; }
 .hero-date { margin-top: 24px; font-family: var(--display); font-size: clamp(2.375rem, 1.2rem + 3.6vw, 4.5rem); line-height: 1.12; white-space: nowrap; color: var(--gold); }
 .hero-date .ch { display: inline-block; animation: letter 1s var(--ease) both, wave 5s ease-in-out infinite; animation-delay: calc(.3s + var(--i) * 40ms), calc(2s + var(--i) * 70ms); }
 @keyframes letter { from { opacity: 0; transform: translateY(.6em) rotate(12deg); filter: blur(6px); } }
@@ -125,7 +125,7 @@ figure { margin: 0; }
 .panel-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 24px; background: rgb(7 16 47 / .82); }
 .panel-text h3 { color: var(--gold); white-space: nowrap; }
 .panel-text p { max-width: 34ch; max-height: 0; opacity: 0; overflow: hidden; transition: opacity .5s, max-height .7s var(--ease); font-size: 1rem; }
-.panel.is-open .panel-text p { max-height: 8em; opacity: 1; }
+.panel.is-open .panel-text p { max-height: 12em; opacity: 1; }
 .panel:focus-visible { outline-offset: -6px; }
 
 /* ---------- câu hỏi ---------- */
@@ -253,7 +253,10 @@ main > .org {
   .story-grid, main > .dare, main > .org, .tiers-grid { grid-template-columns: 1fr; }
   .story-text { order: -1; }
   .facts { grid-template-columns: 1fr 1fr; max-width: none; }
-  .panels { flex-direction: column; height: 760px; }
+  /* điện thoại: khung ghim lại, cuộn để mở lần lượt từng phần */
+  .panels-track { --stage: calc(100svh - var(--nav-h) - 48px); height: calc(var(--stage) + 210svh); margin-top: 40px; }
+  .panels { position: sticky; top: calc(var(--nav-h) + 28px); flex-direction: column; height: var(--stage); max-height: 760px; margin-top: 0; }
+  .panel { cursor: default; }
   .panel-text { padding: 16px 20px; }
   .night dl > div { grid-template-columns: 92px 1fr; gap: 12px; padding: 22px 20px; }
   .night dd { font-size: clamp(1.5rem, 5.6vw, 2.75rem); }
@@ -281,7 +284,6 @@ main > .org {
   .cta { padding-top: 28px; }
   .cta-note { max-width: 62%; font-size: 1.0625rem; }
   .cta-ring { top: 18px; }
-  .panels { height: 680px; }
   .dare-quote { padding-left: 16px; }
   main > .org { --curve-h: 60px; }
   .ribbon { padding-block: 10px; }
@@ -299,7 +301,6 @@ main > .org {
   main > .question { height: auto; }
   .question-stick { position: relative; height: auto; padding-block: 96px; }
   .js .q-text span { opacity: 1; }
-  .panels { height: 520px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

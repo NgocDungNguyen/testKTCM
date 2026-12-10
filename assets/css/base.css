@@ -117,6 +117,21 @@ button:disabled { cursor: not-allowed; }
 .nav-date i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
 .btn--nav { min-height: 48px; padding: 10px 22px; }
 
+/* nút nhạc nền */
+.sound { position: relative; display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: rgb(235 237 227 / .1); color: var(--gold); transition: background-color .3s, color .3s, scale .2s; }
+.sound:hover { background: rgb(235 237 227 / .18); }
+.sound:active { scale: .92; }
+.sound-bars { display: flex; align-items: flex-end; gap: 3px; height: 16px; }
+.sound-bars i { width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: bottom; scale: 1 .3; transition: scale .4s var(--ease); }
+.sound.is-playing .sound-bars i { animation: eq .9s ease-in-out infinite alternate; }
+.sound.is-playing .sound-bars i:nth-child(2) { animation-duration: .7s; animation-delay: -.3s; }
+.sound.is-playing .sound-bars i:nth-child(3) { animation-duration: 1.1s; animation-delay: -.5s; }
+.sound.is-playing .sound-bars i:nth-child(4) { animation-duration: .8s; animation-delay: -.2s; }
+@keyframes eq { from { scale: 1 .25; } to { scale: 1 1; } }
+.sound-off { display: none; width: 20px; height: 20px; }
+.sound.is-muted { color: var(--soft); }
+.sound.is-muted .sound-bars { display: none; }
+.sound.is-muted .sound-off { display: block; }
 .burger { display: none; position: relative; width: 48px; height: 48px; flex: none; border: 0; border-radius: 50%; background: rgb(235 237 227 / .1); }
 .burger i { position: absolute; left: 14px; right: 14px; height: 2px; border-radius: 2px; background: var(--ivory); transition: translate .45s var(--ease), rotate .45s var(--ease), width .45s var(--ease); }
 .burger i:first-child { top: 19px; }

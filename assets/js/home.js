@@ -11,6 +11,60 @@
   curtain.addEventListener('click', () => { curtain.style.display = 'none'; });
   setTimeout(() => { curtain.style.display = 'none'; }, 1300);
 
+  /* nhạc nền: bắt đầu ngay khi màn nhung mở xong, nút tắt/bật nhớ lựa chọn */
+  (function music() {
+    const audio = $('#bgm'), btn = $('#sound');
+    if (!audio || !btn) return;
+    const VOL = 0.4;
+    const prefs = { get muted() { try { return localStorage.getItem('ktcm:muted') === '1'; } catch (e) { return false; } },
+                    set muted(v) { try { localStorage.setItem('ktcm:muted', v ? '1' : '0'); } catch (e) {} } };
+    let fadeTimer = null, waiting = false;
+    function ui(playing) {
+      btn.classList.toggle('is-playing', playing);
+      btn.classList.toggle('is-muted', prefs.muted);
+      btn.setAttribute('aria-pressed', String(playing));
+      btn.setAttribute('aria-label', playing ? 'Tắt nhạc nền' : 'Bật nhạc nền');
+    }
+    function fade(to, done) {
+      clearInterval(fadeTimer);
+      fadeTimer = setInterval(() => {
+        const v = audio.volume + (to > audio.volume ? 0.02 : -0.04);
+        if ((to > audio.volume && v >= to) || (to <= audio.volume && v <= to)) { audio.volume = Math.max(0, Math.min(1, to)); clearInterval(fadeTimer); if (done) done(); }
+        else audio.volume = Math.max(0, Math.min(1, v));
+      }, 50);
+    }
+    function play() {
+      const saved = parseFloat(store.get('bgm-t', 0)) || 0;
+      if (saved && !audio.currentTime) { try { audio.currentTime = saved; } catch (e) {} }
+      audio.volume = 0;
+      return audio.play().then(() => { waiting = false; ui(true); fade(VOL); }).catch(() => {
+        // trình duyệt chặn tự phát có tiếng: chờ lần chạm/nhấn phím đầu tiên
+        waiting = true; ui(false);
+      });
+    }
+    function stop() { fade(0, () => audio.pause()); ui(false); }
+    btn.addEventListener('click', () => {
+      if (!audio.paused && !waiting) { prefs.muted = true; stop(); }
+      else { prefs.muted = false; play(); }
+    });
+    const unlock = e => {
+      if (!waiting || prefs.muted || (e.target.closest && e.target.closest('#sound'))) return;
+      play();
+    };
+    ['pointerdown', 'keydown', 'touchstart'].forEach(t => addEventListener(t, unlock, { passive: true }));
+    // tạm dừng khi rời tab, phát tiếp khi quay lại
+    let wasPlaying = false;
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { wasPlaying = !audio.paused; audio.pause(); }
+      else if (wasPlaying && !prefs.muted) audio.play().catch(() => {});
+    });
+    addEventListener('pagehide', () => store.set('bgm-t', audio.currentTime));
+    ui(false);
+    if (prefs.muted) return;
+    const opened = document.documentElement.classList.contains('no-curtain') ? 0 : 1250;
+    setTimeout(play, opened);
+  })();
+
   /* đếm ngược */
   const target = new Date(window.KTCM_CONFIG.SHOW_AT).getTime();
   const cells = {};
@@ -90,11 +144,15 @@
   /* hai giấc mơ */
   const panels = $$('.panel');
   const open = panel => panels.forEach(p => p.classList.toggle('is-open', p === panel));
+  const stacked = matchMedia('(max-width: 960px)');
   panels.forEach(p => {
-    p.addEventListener('click', () => open(p));
+    p.addEventListener('click', () => { if (!stacked.matches) open(p); });
     p.addEventListener('focus', () => open(p));
     p.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') open(p); });
   });
+
+  const track = $('.panels-track'), panelBox = $('.panels');
+  const panelTop = () => parseFloat(getComputedStyle(panelBox).top) || 0;
 
   /* ảnh lộ ra như màn kéo */
   const wipes = $$('[data-wipe]');
@@ -135,6 +193,14 @@
     question.style.setProperty('--p', p.toFixed(3));
     words.forEach((w, i) => w.classList.toggle('on', i < p * words.length * 1.08));
     stars.forEach((s, i) => s.classList.toggle('on', p > i / stars.length));
+
+    // điện thoại: tiến độ cuộn qua khung ghim quyết định phần nào mở
+    if (stacked.matches && track) {
+      const r = track.getBoundingClientRect(), stage = panelBox.offsetHeight;
+      const prog = Math.min(1, Math.max(0, -(r.top - panelTop()) / Math.max(1, r.height - stage)));
+      const idx = Math.min(panels.length - 1, Math.floor(prog * panels.length));
+      if (!panels[idx].classList.contains('is-open')) open(panels[idx]);
+    }
 
     parallax.forEach(el => {
       const b = el.getBoundingClientRect();
